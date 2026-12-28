@@ -1392,22 +1392,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createNewSpotLabel => 'Nouveau spot';
 
   @override
-  String createMediaSummary(int p, int v) {
+  String createPhotosCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
-      p,
+      n,
       locale: localeName,
-      other: '$p photos',
+      other: '$n photos',
       one: '1 photo',
-      zero: '0 photo',
     );
-    String _temp1 = intl.Intl.pluralLogic(
-      v,
+    return '$_temp0';
+  }
+
+  @override
+  String createVideosCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
       locale: localeName,
-      other: '$v vidéos',
+      other: '$n vidéos',
       one: '1 vidéo',
-      zero: '0 vidéo',
     );
-    return '$_temp0 · $_temp1';
+    return '$_temp0';
   }
 
   @override

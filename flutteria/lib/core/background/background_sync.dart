@@ -98,6 +98,9 @@ Future<void> runBackgroundSync() async {
   if (user == null) return; // déconnecté : l'API refuserait l'envoi
 
   final prefs = await SharedPreferences.getInstance();
+  // « Simuler le mode hors ligne » actif dans l'app : on n'envoie rien.
+  await prefs.reload();
+  if (prefs.getBool(kOfflineSimulationKey) ?? false) return;
   final container = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
   try {
     final queue = container.read(offlineQueueProvider);

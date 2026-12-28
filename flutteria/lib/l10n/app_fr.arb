@@ -811,13 +811,18 @@
   "createCaptionMax": "La légende ne doit pas dépasser 2200 caractères.",
   "createCaptionHint": "#hashtags et @mentions sont reconnus",
   "createNewSpotLabel": "Nouveau spot",
-  "createMediaSummary": "{p, plural, =0{0 photo} =1{1 photo} other{{p} photos}} · {v, plural, =0{0 vidéo} =1{1 vidéo} other{{v} vidéos}}",
-  "@createMediaSummary": {
+  "createPhotosCount": "{n, plural, =1{1 photo} other{{n} photos}}",
+  "createVideosCount": "{n, plural, =1{1 vidéo} other{{n} vidéos}}",
+  "@createPhotosCount": {
     "placeholders": {
-      "p": {
+      "n": {
         "type": "int"
-      },
-      "v": {
+      }
+    }
+  },
+  "@createVideosCount": {
+    "placeholders": {
+      "n": {
         "type": "int"
       }
     }
