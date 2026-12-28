@@ -2,40 +2,225 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SpotShare · Télécharger</title>
-  <link rel="stylesheet" href="../style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SpotShare · Télécharger l'app Android</title>
+  <meta name="description" content="Partagez vos meilleurs spots. Téléchargez l'APK Android de SpotShare.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <style>
+    /* Police du logo (Grand Hotel, licence OFL : voir OFL.txt) */
+    @font-face { font-family: "Grand Hotel"; src: url("GrandHotel-Regular.ttf") format("truetype"); font-display: swap; }
+
+    /* Couleurs : palette Sunset de l'app, clair par défaut, sombre selon le système */
+    :root {
+      --bg: #fff; --surface: #fafafa; --surface-2: #efefef; --fg: #000; --muted: #737373; --line: #dbdbdb;
+      --primary: #0095f6; --ring: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #000; --surface: #121212; --surface-2: #262626; --fg: #f5f5f5; --muted: #a8a8a8; --line: #262626; color-scheme: dark; }
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+    a { color: var(--primary); }
+    main { max-width: 1040px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom)); }
+    section { margin-top: 48px; }
+    h2 { font-size: 22px; margin: 0 0 16px; letter-spacing: -.2px; }
+    .muted { color: var(--muted); }
+
+    /* En-tête : logo + lien vers l'accueil du site */
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .top .home { font-size: 14px; color: var(--muted); text-decoration: none; }
+
+    /* Hero : texte + bouton à gauche, QR code à droite (empilés sur téléphone) */
+    .hero { display: grid; gap: 32px; align-items: center; margin-top: 32px; }
+    .icon { width: 88px; height: 88px; border-radius: 24px; padding: 3px; background: var(--ring); }
+    .icon span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 21px; background: var(--bg);
+      font-family: "Grand Hotel", cursive; font-size: 56px; line-height: 1; padding-top: 6px; }
+    h1 { font-family: "Grand Hotel", cursive; font-weight: 400; font-size: 64px; line-height: 1; margin: 20px 0 6px; }
+    .tagline { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
+    .hero p.intro { margin: 0 0 24px; color: var(--muted); max-width: 46ch; }
+
+    .download { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 380px;
+      padding: 16px 22px; border-radius: 14px; background: var(--primary); color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+    .download:hover { filter: brightness(1.08); }
+    .download:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+    .download.off { background: var(--surface-2); color: var(--muted); pointer-events: none; }
+    .download svg { width: 22px; height: 22px; flex: none; }
+    .meta { margin: 10px 0 0; font-size: 14px; color: var(--muted); max-width: 380px; text-align: center; }
+
+    .qr { justify-self: center; text-align: center; }
+    .qr svg { display: block; width: 200px; height: 200px; padding: 10px; background: #fff; border-radius: 16px; border: 1px solid var(--line); }
+    .qr p { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* Bandeau de captures d'écran : défilement horizontal sur téléphone */
+    .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin: 0 -20px; padding-inline: 20px; }
+    .shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: center; text-align: center; }
+    .shots img { display: block; width: 100%; aspect-ratio: 585 / 1266; height: auto; border-radius: 22px; border: 1px solid var(--line); background: var(--surface-2); }
+    .shots figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+    /* Cartes : fonctionnalités, étapes, liens */
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 16px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .card svg { width: 22px; height: 22px; flex: none; color: var(--primary); }
+
+    ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 12px; }
+    ol.steps li { counter-increment: step; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start;
+      padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    ol.steps li::before { content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+      background: var(--ring); color: #fff; font-weight: 700; }
+    ol.steps strong { display: block; }
+    ol.steps span { font-size: 14px; color: var(--muted); }
+
+    a.card { display: block; color: inherit; text-decoration: none; }
+    a.card:hover { border-color: var(--primary); }
+    a.card h3::after { content: "→"; margin-left: auto; color: var(--muted); }
+
+    .note { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); font-size: 14px; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); text-align: center; }
+
+    /* Tablette et ordinateur : hero sur deux colonnes, captures plus grandes */
+    @media (min-width: 760px) {
+      main { padding-top: 32px; }
+      .hero { grid-template-columns: 1fr auto; gap: 48px; margin-top: 56px; }
+      h1 { font-size: 84px; }
+      .meta { text-align: left; }
+      .shots { overflow: visible; margin: 0; padding-inline: 0; justify-content: space-between; }
+      .shots figure { flex: 1 1 0; max-width: 230px; }
+      ol.steps, .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    /* Sur téléphone le QR code ne sert à rien (on est déjà sur le téléphone) : on le réduit */
+    @media (max-width: 759px) {
+      .qr svg { width: 140px; height: 140px; }
+      .download, .meta { margin-inline: auto; }
+      .hero > div:first-child { text-align: center; }
+      .icon { margin: 0 auto; }
+      .hero p.intro { margin-inline: auto; }
+    }
+  </style>
 </head>
 <body>
 <main>
-  <a class="back" href="../">← SpotShare</a>
-  <h1>Télécharger <span>SpotShare</span></h1>
-  <p class="lead" id="version">Chargement…</p>
-  <div class="grid">
-    <div class="card"><h2>Android</h2><p>Fichier APK à installer sur le téléphone (autoriser les sources inconnues).</p><a class="btn off" data-file="android">Non publiée</a></div>
-    <div class="card"><h2>Windows</h2><p>Archive ZIP : décompresser puis lancer <code>spotshare.exe</code>.</p><a class="btn off" data-file="windows">Non publiée</a></div>
-    <div class="card"><h2>iOS</h2><p>Apple n'autorise pas l'installation par téléchargement sans compte développeur payant. L'app s'installe depuis un Mac avec Xcode sur un iPhone branché.</p></div>
+  <header class="top">
+    <a class="home" href="../">← Accueil du projet</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="icon" aria-hidden="true"><span>S</span></div>
+      <h1>SpotShare</h1>
+      <p class="tagline">Partagez vos meilleurs spots.</p>
+      <p class="intro">Le réseau social des points d'intérêt : photos, carte, notes et commentaires des lieux qui valent le détour.</p>
+      <a class="download off" id="download" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <span id="download-label">Télécharger l'APK</span>
+      </a>
+      <p class="meta" id="meta">Chargement de la dernière version…</p>
+    </div>
+    <div class="qr">
+      <!-- QR code généré avec Python segno (https://hainu.fr/spotshare/app/) -->
+      <svg role="img" aria-label="QR code vers https://hainu.fr/spotshare/app/" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#111" d="M2 2.5h7m1 0h1m1 0h2m1 0h7m2 0h7m-29 1h1m5 0h1m1 0h4m3 0h3m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m2 0h2m1 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m1 0h2m2 0h3m-19 1h2m1 0h1m1 0h2m1 0h3m2 0h4m2 0h1m1 0h1m1 0h5m-28 1h2m1 0h1m3 0h3m2 0h1m4 0h1m2 0h2m2 0h1m2 0h1m-26 1h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m1 0h1m1 0h2m-26 1h1m3 0h1m2 0h1m3 0h1m1 0h2m1 0h5m3 0h1m-28 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m-26 1h1m7 0h1m1 0h4m1 0h1m1 0h2m1 0h4m4 0h1m-29 1h1m1 0h5m4 0h1m3 0h2m1 0h1m1 0h1m2 0h1m2 0h3m-27 1h1m2 0h1m6 0h4m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m-28 1h3m2 0h1m1 0h1m1 0h8m1 0h5m1 0h1m1 0h1m-26 1h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h3m2 0h1m1 0h2m-29 1h1m1 0h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h2m2 0h1m1 0h3m-28 1h1m3 0h1m1 0h2m1 0h3m1 0h2m1 0h2m3 0h1m5 0h1m-29 1h1m5 0h3m1 0h2m2 0h1m2 0h2m1 0h5m2 0h1m-20 1h6m2 0h2m1 0h2m3 0h1m2 0h2m-29 1h7m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m-29 1h1m5 0h1m4 0h4m1 0h2m2 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h3m1 0h6m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m2 0h1m4 0h2m2 0h1m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h2m7 0h1m1 0h1m3 0h3m2 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m5 0h2m2 0h2m1 0h1m3 0h1m-28 1h7m5 0h6m1 0h4m1 0h2m1 0h2"/></svg>
+      <p>Scannez pour ouvrir cette page<br>sur votre téléphone</p>
+    </div>
   </div>
+
+  <section aria-label="Captures d'écran">
+    <div class="shots">
+      <figure><img src="img/mobile-feed-dark.webp" alt="Fil d'actualité des spots" width="480" height="1039" loading="lazy"><figcaption>Fil d'actualité</figcaption></figure>
+      <figure><img src="img/mobile-immersive-dark.webp" alt="Fil immersif plein écran" width="480" height="1039" loading="lazy"><figcaption>Fil immersif</figcaption></figure>
+      <figure><img src="img/mobile-map-dark.webp" alt="Carte des spots avec clusters" width="480" height="1039" loading="lazy"><figcaption>Carte et clusters</figcaption></figure>
+      <figure><img src="img/mobile-spot-light.webp" alt="Détail d'un spot en mode clair" width="480" height="1039" loading="lazy"><figcaption>Détail d'un spot</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Installer sur Android</h2>
+    <ol class="steps">
+      <li><div><strong>Téléchargez l'APK</strong><span>Appuyez sur le bouton ci-dessus depuis le téléphone (ou scannez le QR code).</span></div></li>
+      <li><div><strong>Autorisez les sources inconnues</strong><span>Au premier lancement, Android demande d'autoriser le navigateur à installer des applications : Paramètres › Autoriser cette source.</span></div></li>
+      <li><div><strong>Ouvrez le fichier</strong><span>Touchez la notification de téléchargement ou ouvrez l'APK depuis « Fichiers », puis « Installer ».</span></div></li>
+    </ol>
+    <p class="note">Android 8.0 ou plus récent. L'app n'est pas sur le Play Store : Play Protect peut afficher un avertissement, choisissez « Installer quand même ».<br>
+      <strong>Version iOS :</strong> compilation via Xcode, non distribuée.</p>
+  </section>
+
+  <section>
+    <h2>Fonctionnalités</h2>
+    <div class="grid">
+      <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Fil immersif</h3><p>Photos et vidéos plein écran, note, commentaires et favoris sans quitter le fil.</p></div>
+      <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14m6-12v14"/></svg>Carte avec clusters</h3><p>Les spots autour de vous, regroupés par zone, avec un filtre de distance.</p></div>
+      <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>Création avec annotation</h3><p>Photo depuis l'appareil ou la galerie, dessin par-dessus, position GPS ou adresse.</p></div>
+      <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01M3 3l18 18"/></svg>Hors ligne</h3><p>Les spots restent consultables, les publications partent toutes seules au retour du réseau.</p></div>
+      <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>Notifications push</h3><p>Likes, commentaires et messages arrivent en direct sur le téléphone.</p></div>
+      <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>Widget d'accueil</h3><p>Un spot à découvrir directement sur l'écran d'accueil d'Android.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Autres liens</h2>
+    <div class="grid">
+      <a class="card" href="https://hainu.fr/spotshare/webapp/"><h3>Version web</h3><p>L'app dans le navigateur, sans installation.</p></a>
+      <a class="card" href="https://hainu.fr/spotshare/maquette/"><h3>Maquettes</h3><p>Les maquettes HTML mobile, ordinateur et administration.</p></a>
+      <a class="card" href="https://hainu.fr/spotshare/api/docs"><h3>Documentation de l'API</h3><p>Les routes du serveur FastAPI (Swagger).</p></a>
+    </div>
+  </section>
+
+  <footer>SpotShare · projet de fin de module Flutter · démo, données fictives</footer>
 </main>
+
 <script>
-  // versions.json décrit les fichiers publiés, par exemple :
-  // { "version": "1.0.0", "date": "2026-12-20", "files": { "android": "spotshare-1.0.0.apk", "windows": "spotshare-1.0.0-windows.zip" } }
-  fetch('versions.json', { cache: 'no-store' })
-    .then((r) => r.json())
-    .then((info) => {
-      document.getElementById('version').textContent = info.version
-        ? `Version ${info.version} du ${info.date}`
-        : 'Aucune version publiée pour le moment.';
-      for (const [platform, file] of Object.entries(info.files || {})) {
-        const btn = document.querySelector(`[data-file="${platform}"]`);
-        if (!btn || !file) continue;
-        btn.href = file;
-        btn.textContent = 'Télécharger';
-        btn.classList.remove('off');
-        btn.setAttribute('download', '');
-      }
-    })
-    .catch(() => { document.getElementById('version').textContent = 'Aucune version publiée pour le moment.'; });
+  // versions.json décrit la dernière version publiée, par exemple :
+  // { "version": "1.0.0", "date": "2026-12-24", "files": { "android": "spotshare-1.0.0.apk" } }
+  const button = document.getElementById('download');
+  const meta = document.getElementById('meta');
+
+  // "2026-12-24" -> "24 décembre 2026"
+  function formatDate(iso) {
+    const date = new Date(iso + 'T12:00:00');
+    return isNaN(date) ? iso : date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  // 52428800 -> "50 Mo"
+  function formatSize(bytes) {
+    return (bytes / 1024 / 1024).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' Mo';
+  }
+
+  async function loadVersion() {
+    try {
+      const info = await (await fetch('versions.json', { cache: 'no-store' })).json();
+      const apk = info.files && info.files.android;
+      if (!apk) { meta.textContent = 'Aucune version Android publiée pour le moment.'; return; }
+
+      button.href = apk;
+      button.setAttribute('download', '');
+      button.classList.remove('off');
+      document.getElementById('download-label').textContent = `Télécharger l'APK v${info.version}`;
+
+      const parts = [`Version ${info.version}`];
+      if (info.date) parts.push(`publiée le ${formatDate(info.date)}`);
+      meta.textContent = parts.join(' · ');
+
+      showSize(apk, parts);
+    } catch (error) {
+      meta.textContent = 'Aucune version Android publiée pour le moment.';
+    }
+  }
+
+  // Taille du fichier : requête HEAD, on lit seulement l'en-tête Content-Length
+  async function showSize(apk, parts) {
+    try {
+      const head = await fetch(apk, { method: 'HEAD', cache: 'no-store' });
+      const size = Number(head.headers.get('Content-Length'));
+      if (head.ok && size > 0) meta.textContent = parts.concat(formatSize(size)).join(' · ');
+    } catch (error) {
+      // pas de taille : on garde la version et la date
+    }
+  }
+
+  loadVersion();
 </script>
 </body>
 </html>
