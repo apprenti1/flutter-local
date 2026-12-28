@@ -113,10 +113,14 @@ class NotificationTile extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(6),
                   child: NetworkMedia(url: thumb, width: 44, height: 44),
                 ),
-              if (!n.read) ...[
-                const SizedBox(width: 10),
-                Container(width: 8, height: 8, decoration: BoxDecoration(color: colors.like, shape: BoxShape.circle)),
-              ],
+              // La place du point « non lu » est toujours réservée : les
+              // miniatures restent alignées, lues ou non ; le point s'efface en fondu.
+              const SizedBox(width: 10),
+              AnimatedOpacity(
+                opacity: n.read ? 0 : 1,
+                duration: const Duration(milliseconds: 200),
+                child: Container(width: 8, height: 8, decoration: BoxDecoration(color: colors.like, shape: BoxShape.circle)),
+              ),
             ],
           ),
         ),

@@ -59,11 +59,6 @@ class AccountSection extends ConsumerWidget {
             ),
           ],
         ),
-        if (isModerator)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(l10n.settingsAdminHint, style: TextStyle(fontSize: 12, color: colors.muted)),
-          ),
       ],
     );
   }

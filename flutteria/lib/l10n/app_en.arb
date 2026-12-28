@@ -500,7 +500,6 @@
   "settingsAccountDesc": "Manage your profile and session, and test offline mode.",
   "settingsSignedInAs": "Signed in as",
   "settingsMyBookmarks": "My saved spots",
-  "settingsAdminHint": "Opens the moderation back office.",
   "settingsOfflineSection": "Offline",
   "settingsOffline": "Simulate offline mode",
   "settingsLockPortrait": "Lock portrait mode",

@@ -1127,7 +1127,6 @@
   "settingsAccountDesc": "Gérez votre profil et votre session, et testez le mode hors ligne.",
   "settingsSignedInAs": "Connecté en tant que",
   "settingsMyBookmarks": "Mes spots enregistrés",
-  "settingsAdminHint": "Ouvre le back-office de modération.",
   "settingsOfflineSection": "Hors ligne",
   "settingsOffline": "Simuler le mode hors ligne",
   "settingsLockPortrait": "Verrouiller en portrait",

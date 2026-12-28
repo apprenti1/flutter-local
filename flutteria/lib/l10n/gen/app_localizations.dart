@@ -3095,12 +3095,6 @@ abstract class AppLocalizations {
   /// **'Mes spots enregistrés'**
   String get settingsMyBookmarks;
 
-  /// No description provided for @settingsAdminHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ouvre le back-office de modération.'**
-  String get settingsAdminHint;
-
   /// No description provided for @settingsOfflineSection.
   ///
   /// In fr, this message translates to:

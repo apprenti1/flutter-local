@@ -1819,9 +1819,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsMyBookmarks => 'Mes spots enregistrés';
 
   @override
-  String get settingsAdminHint => 'Ouvre le back-office de modération.';
-
-  @override
   String get settingsOfflineSection => 'Hors ligne';
 
   @override

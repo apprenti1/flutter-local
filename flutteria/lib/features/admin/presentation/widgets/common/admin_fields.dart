@@ -68,8 +68,11 @@ class _AdminSearchFieldState extends State<AdminSearchField> {
 
   @override
   Widget build(BuildContext context) {
+    // Sur téléphone, le champ passe à la ligne : il prend alors toute la
+    // largeur, comme les cartes au-dessus et en dessous.
+    final phone = MediaQuery.sizeOf(context).width < 720;
     return SizedBox(
-      width: widget.width,
+      width: phone ? double.infinity : widget.width,
       child: TextField(
         controller: _controller,
         onChanged: widget.onChanged,

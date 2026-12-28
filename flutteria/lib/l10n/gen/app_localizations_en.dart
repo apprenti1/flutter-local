@@ -1791,9 +1791,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMyBookmarks => 'My saved spots';
 
   @override
-  String get settingsAdminHint => 'Opens the moderation back office.';
-
-  @override
   String get settingsOfflineSection => 'Offline';
 
   @override
