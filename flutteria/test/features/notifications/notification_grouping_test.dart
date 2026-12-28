@@ -60,7 +60,7 @@ void main() {
     });
 
     test('signalement traité → post, sinon spot, sinon indisponible', () {
-      final type = NotificationType.reportResolved;
+      const type = NotificationType.reportResolved;
       expect(target(_n('g', now, type: type, postId: 'p1', actorId: null)), isA<PostTarget>());
       expect(target(_n('h', now, type: type, postId: 'p9', spotId: 's1', actorId: null)), isA<SpotTarget>());
       expect(target(_n('i', now, type: type, actorId: null)), isA<UnavailableTarget>());
