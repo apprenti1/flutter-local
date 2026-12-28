@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/layout/breakpoints.dart';
@@ -81,16 +82,20 @@ class _PushSection extends ConsumerWidget {
   }
 }
 
-/// « SpotShare · Version 1.0 » en bas de la page.
-class _Footer extends StatelessWidget {
+/// Version de l'app lue dans le paquet installé (champ `version` du pubspec).
+final appVersionProvider = FutureProvider<String>((ref) async => (await PackageInfo.fromPlatform()).version);
+
+/// « SpotShare · Version 1.0.3 » en bas de la page.
+class _Footer extends ConsumerWidget {
   const _Footer();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final version = ref.watch(appVersionProvider).value ?? '';
     return Column(
       children: [
         const SpotShareLogo(size: 22),
-        Text(context.l10n.settingsVersion, style: TextStyle(fontSize: 12, color: context.colors.muted)),
+        Text(context.l10n.settingsVersion(version), style: TextStyle(fontSize: 12, color: context.colors.muted)),
       ],
     );
   }

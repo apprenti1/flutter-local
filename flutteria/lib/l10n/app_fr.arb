@@ -1176,7 +1176,14 @@
     }
   },
   "settingsLogoutBody": "Vous devrez vous reconnecter pour publier et voir vos messages.",
-  "settingsVersion": "Version 1.0",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "messagesUnreadCount": "{n, plural, =0{0 non lu} =1{1 non lu} other{{n} non lus}}",
   "@messagesUnreadCount": {
     "placeholders": {

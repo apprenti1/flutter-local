@@ -1922,7 +1922,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous devrez vous reconnecter pour publier et voir vos messages.';
 
   @override
-  String get settingsVersion => 'Version 1.0';
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
 
   @override
   String messagesUnreadCount(int n) {

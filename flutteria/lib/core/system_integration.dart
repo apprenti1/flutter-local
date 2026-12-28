@@ -81,8 +81,12 @@ void _wireHomeWidget(Ref ref) {
 void _wireBackgroundSync(Ref ref) {
   unawaited(BackgroundSync.init().catchError((Object e) {}));
   // Un envoi attend le réseau : Android le fera dès son retour, app fermée ou non.
+  // Seulement si le réseau est vraiment coupé : en mode hors ligne simulé, le
+  // réseau est là, Android lancerait la tâche tout de suite et publierait le
+  // post dans le dos de l'app.
   ref.listen(pendingOpsProvider, (_, ops) {
     final waiting = ops.value?.any((op) => !op.isFailed) ?? false;
-    if (waiting && !ref.read(isOnlineProvider)) unawaited(BackgroundSync.scheduleWhenOnline());
+    final reallyOffline = !(ref.read(connectivityProvider).value ?? true);
+    if (waiting && reallyOffline) unawaited(BackgroundSync.scheduleWhenOnline());
   });
 }

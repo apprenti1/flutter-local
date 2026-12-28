@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,6 +57,17 @@ class NetworkMedia extends StatelessWidget {
   Widget build(BuildContext context) {
     final url = this.url;
     if (url == null || url.isEmpty) return _Fallback(icon: fallbackIcon, width: width, height: height);
+    // Photo d'un post encore en file d'envoi (hors ligne) : fichier local.
+    if (url.startsWith('file://') && !kIsWeb) {
+      return Image.file(
+        File(url.substring('file://'.length)),
+        fit: fit,
+        width: width,
+        height: height,
+        cacheWidth: _cacheWidth(context),
+        errorBuilder: (_, _, _) => _Fallback(icon: fallbackIcon, width: width, height: height),
+      );
+    }
     if (kIsWeb) {
       return Image.network(
         url,

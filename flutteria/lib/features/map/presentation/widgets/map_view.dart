@@ -93,6 +93,8 @@ class _MapViewState extends ConsumerState<MapView> {
   Widget build(BuildContext context) {
     ref.listen(mapStateProvider.select((s) => s.focusSerial), (_, _) => _focusSelected());
     ref.listen(mapStateProvider.select((s) => s.fitSerial), (_, _) => _fitCircle());
+    // Rayon changé : on recadre pour que tout le cercle reste visible.
+    ref.listen(mapStateProvider.select((s) => s.radiusKm), (_, _) => _fitCircle());
     // Le GPS répond après l'ouverture : on recadre sur la vraie position.
     ref.listen(currentPositionProvider, (_, _) {
       if (ref.read(mapStateProvider).pin == null) _fitCircle();

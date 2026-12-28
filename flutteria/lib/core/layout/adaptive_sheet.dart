@@ -40,7 +40,13 @@ Future<T?> showAdaptiveSheet<T>(
       padding: EdgeInsets.only(
         bottom: math.max(MediaQuery.viewInsetsOf(context).bottom, MediaQuery.paddingOf(context).bottom),
       ),
-      child: _SheetBody(title: title, builder: builder, showClose: false),
+      // La marge du bas est déjà appliquée : on la retire du MediaQuery pour
+      // qu'un SafeArea à l'intérieur de la feuille ne la rajoute pas une 2e fois.
+      child: MediaQuery.removePadding(
+        context: context,
+        removeBottom: true,
+        child: _SheetBody(title: title, builder: builder, showClose: false),
+      ),
     ),
   );
 }

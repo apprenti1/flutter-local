@@ -329,5 +329,6 @@
     }
   },
   "settingsLogoutBody": "Vous devrez vous reconnecter pour publier et voir vos messages.",
-  "settingsVersion": "Version 1.0"
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {"placeholders": {"version": {"type": "String"}}}
 }

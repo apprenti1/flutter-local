@@ -1894,7 +1894,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You will need to log in again to post and see your messages.';
 
   @override
-  String get settingsVersion => 'Version 1.0';
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
 
   @override
   String messagesUnreadCount(int n) {

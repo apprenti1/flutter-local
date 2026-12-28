@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/location/location_providers.dart';
@@ -84,7 +85,15 @@ Post _pendingPost(CreatePostPayload p, String uid, AppUser? me, DateTime created
   authorId: uid,
   authorName: me?.label ?? '',
   authorAvatarUrl: me?.avatarUrl,
-  media: [for (final m in p.media) m.uploaded ?? Media(type: m.isVideo ? MediaType.video : MediaType.image, url: '')],
+  // Pas encore envoyé : on montre la photo depuis le fichier local (mobile).
+  media: [
+    for (final m in p.media)
+      m.uploaded ??
+          Media(
+            type: m.isVideo ? MediaType.video : MediaType.image,
+            url: m.isVideo || kIsWeb ? '' : 'file://${m.ref}',
+          ),
+  ],
   caption: p.caption,
   hashtags: extractHashtags(p.caption),
   createdAt: createdAt,

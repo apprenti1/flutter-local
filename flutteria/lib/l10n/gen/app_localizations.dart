@@ -3266,8 +3266,8 @@ abstract class AppLocalizations {
   /// No description provided for @settingsVersion.
   ///
   /// In fr, this message translates to:
-  /// **'Version 1.0'**
-  String get settingsVersion;
+  /// **'Version {version}'**
+  String settingsVersion(String version);
 
   /// No description provided for @messagesUnreadCount.
   ///
