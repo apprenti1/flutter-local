@@ -167,7 +167,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonComment => 'Commenter';
 
   @override
-  String get commonBookmark => 'Signet';
+  String get commonBookmark => 'Enregistrer';
 
   @override
   String get commonRate => 'Noter';
@@ -470,11 +470,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get feedTapToRate => 'Touchez une étoile pour noter ce spot';
+  String get feedTapToRate => 'Notez ce spot';
 
   @override
   String feedYouRated(int value) {
-    return 'Vous avez donné $value/5 · touchez pour modifier';
+    return 'Votre note : $value/5';
   }
 
   @override
@@ -501,19 +501,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feedUnlike => 'Je n\'aime plus';
 
   @override
-  String get feedSaveSpot => 'Mettre un signet sur le spot';
+  String get feedSaveSpot => 'Enregistrer';
 
   @override
-  String get feedUnsaveSpot => 'Retirer le signet du spot';
+  String get feedUnsaveSpot => 'Retirer des enregistrements';
 
   @override
   String feedSaved(String spot) {
-    return 'Signet ajouté : $spot';
+    return 'Enregistré : $spot';
   }
 
   @override
   String feedUnsaved(String spot) {
-    return 'Signet retiré : $spot';
+    return 'Retiré des enregistrements : $spot';
   }
 
   @override
@@ -744,7 +744,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get immersiveCreate => 'Créer un post';
 
   @override
-  String get immersiveBookmark => 'Signet';
+  String get immersiveBookmark => 'Enregistrer';
 
   @override
   String get immersiveSpot => 'Spot';
@@ -753,7 +753,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get immersiveEmpty => 'Aucun post à afficher pour le moment';
 
   @override
-  String get mapAroundPin => 'Autour du signet';
+  String get mapAroundPin => 'Autour du repère';
 
   @override
   String get mapCategory => 'Catégorie';
@@ -779,13 +779,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mapDesktopHint =>
-      'Clic droit ou appui long sur la carte pour poser le signet.';
+      'Clic droit ou appui long sur la carte pour poser le repère.';
 
   @override
-  String get mapDropPin => 'Poser un signet';
+  String get mapDropPin => 'Poser un repère';
 
   @override
-  String get mapLongPressHint => 'Appui long sur la carte pour poser un signet';
+  String get mapLongPressHint => 'Appui long sur la carte pour poser un repère';
 
   @override
   String get mapNearMe => 'Autour de moi';
@@ -802,10 +802,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mapPinAtMe => 'Autour de ma position';
 
   @override
-  String get mapPinLabel => 'Signet';
+  String get mapPinLabel => 'Repère';
 
   @override
-  String get mapPlacingHint => 'Cliquez sur la carte pour poser le signet.';
+  String get mapPlacingHint => 'Cliquez sur la carte pour poser le repère.';
 
   @override
   String get mapRadius => 'Rayon';
@@ -835,7 +835,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mapToggleList => 'Afficher ou masquer la liste';
 
   @override
-  String get ratingTapToRate => 'Touchez une étoile pour noter ce spot';
+  String get ratingTapToRate => 'Notez ce spot';
 
   @override
   String ratingThanks(int value) {
@@ -844,7 +844,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String ratingYouGave(int value) {
-    return 'Vous avez donné $value/5 · touchez pour modifier';
+    return 'Votre note : $value/5';
   }
 
   @override
@@ -968,13 +968,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get spotSaved => 'Enregistré';
 
   @override
-  String get spotSavedToast => 'Spot ajouté à vos signets';
+  String get spotSavedToast => 'Spot enregistré';
 
   @override
   String get spotSeeOnMap => 'Voir sur la carte';
 
   @override
-  String get spotUnsavedToast => 'Spot retiré de vos signets';
+  String get spotUnsavedToast => 'Spot retiré des enregistrements';
 
   @override
   String spotVideosCount(int count) {
@@ -1536,7 +1536,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileTabCreated => 'Spots créés';
 
   @override
-  String get profileTabSaved => 'Signets';
+  String get profileTabSaved => 'Enregistrés';
 
   @override
   String get profileEmptyPosts => 'Aucun post';
@@ -1556,11 +1556,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Créez un spot en publiant un post sur un nouveau lieu.';
 
   @override
-  String get profileEmptyFavs => 'Aucun signet';
+  String get profileEmptyFavs => 'Aucun spot enregistré';
 
   @override
   String get profileEmptyFavsHint =>
-      'Touchez le signet d\'un spot pour le retrouver ici.';
+      'Enregistrez un spot pour le retrouver ici.';
 
   @override
   String profileSpotPosts(int count) {
@@ -1816,10 +1816,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSignedInAs => 'Connecté en tant que';
 
   @override
-  String get settingsMyBookmarks => 'Mes signets';
-
-  @override
-  String get settingsAdminHint => 'Ouvre le back-office de modération.';
+  String get settingsMyBookmarks => 'Mes spots enregistrés';
 
   @override
   String get settingsOfflineSection => 'Hors ligne';

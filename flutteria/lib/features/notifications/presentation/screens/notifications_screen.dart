@@ -83,6 +83,9 @@ class _ReadAllBar extends ConsumerWidget {
           Expanded(
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),
+              // Par défaut l'AnimatedSwitcher centre son enfant : on le garde à gauche.
+              layoutBuilder: (current, previous) =>
+                  Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
               child: Text(
                 unread > 0 ? l10n.notifUnreadCount(unread) : l10n.notifAllCaughtUp,
                 key: ValueKey(unread),

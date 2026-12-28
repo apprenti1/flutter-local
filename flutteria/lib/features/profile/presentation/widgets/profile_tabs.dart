@@ -14,7 +14,7 @@ import '../../../../domain/entities/entities.dart';
 import '../../../../domain/usecases/format.dart';
 import '../providers/profile_providers.dart';
 
-/// Barre d'onglets Posts / Spots créés / Signets, avec un trait qui glisse
+/// Barre d'onglets Posts / Spots créés / Enregistrés, avec un trait qui glisse
 /// sous l'onglet choisi (AnimatedAlign).
 class ProfileTabBar extends ConsumerWidget {
   const ProfileTabBar({super.key, required this.uid, required this.isMe, required this.desktop});

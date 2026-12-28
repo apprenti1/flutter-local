@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "mapAroundPin": "Autour du signet",
+  "mapAroundPin": "Autour du repère",
   "mapCategory": "Catégorie",
   "mapCount": "{spots, plural, =0{0 spot} =1{1 spot} other{{spots} spots}} · {posts, plural, =0{0 post} =1{1 post} other{{posts} posts}}",
   "@mapCount": {
@@ -13,9 +13,9 @@
       }
     }
   },
-  "mapDesktopHint": "Clic droit ou appui long sur la carte pour poser le signet.",
-  "mapDropPin": "Poser un signet",
-  "mapLongPressHint": "Appui long sur la carte pour poser un signet",
+  "mapDesktopHint": "Clic droit ou appui long sur la carte pour poser le repère.",
+  "mapDropPin": "Poser un repère",
+  "mapLongPressHint": "Appui long sur la carte pour poser un repère",
   "mapNearMe": "Autour de moi",
   "mapNone": "Aucun spot dans ce rayon.",
   "mapPinAt": "Point {lat}, {lng}",
@@ -30,8 +30,8 @@
     }
   },
   "mapPinAtMe": "Autour de ma position",
-  "mapPinLabel": "Signet",
-  "mapPlacingHint": "Cliquez sur la carte pour poser le signet.",
+  "mapPinLabel": "Repère",
+  "mapPlacingHint": "Cliquez sur la carte pour poser le repère.",
   "mapRadius": "Rayon",
   "mapRadiusRange": "100 m – 10 km",
   "mapRadiusValue": "Rayon : {radius}",
@@ -60,7 +60,7 @@
     }
   },
   "mapToggleList": "Afficher ou masquer la liste",
-  "ratingTapToRate": "Touchez une étoile pour noter ce spot",
+  "ratingTapToRate": "Notez ce spot",
   "ratingThanks": "Merci ! Vous avez donné {value}/5",
   "@ratingThanks": {
     "placeholders": {
@@ -69,7 +69,7 @@
       }
     }
   },
-  "ratingYouGave": "Vous avez donné {value}/5 · touchez pour modifier",
+  "ratingYouGave": "Votre note : {value}/5",
   "@ratingYouGave": {
     "placeholders": {
       "value": {
@@ -141,9 +141,9 @@
   "spotReportTitle": "Signaler ce spot",
   "spotReportedToast": "Merci, votre signalement a été envoyé",
   "spotSaved": "Enregistré",
-  "spotSavedToast": "Spot ajouté à vos signets",
+  "spotSavedToast": "Spot enregistré",
   "spotSeeOnMap": "Voir sur la carte",
-  "spotUnsavedToast": "Spot retiré de vos signets",
+  "spotUnsavedToast": "Spot retiré des enregistrements",
   "spotVideosCount": "{count, plural, =0{0 vidéo} =1{1 vidéo} other{{count} vidéos}}",
   "@spotVideosCount": {
     "placeholders": {

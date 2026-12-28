@@ -40,33 +40,20 @@ class MessageRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final small = TextStyle(fontSize: 11, color: colors.muted);
-    final body = Column(
-      crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+    // Décalage des lignes sous la bulle d'un message reçu : avatar (28) + 8.
+    final indent = mine ? 4.0 : 40.0;
+    // L'avatar est aligné sur le bas de la bulle, pas sur l'heure en dessous.
+    final bubble = Row(
+      mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        if (showSender)
-          Padding(
-            padding: const EdgeInsets.only(left: 4, bottom: 2),
-            child: Text(sender?.displayName ?? '', style: small),
+        if (!mine) _SenderAvatar(sender: sender, visible: showAvatar),
+        if (!mine) const SizedBox(width: 8),
+        Flexible(
+          child: Tooltip(
+            message: message.createdAt == null ? '' : clock(message.createdAt!),
+            child: MessageContent(message: message, mine: mine),
           ),
-        Tooltip(
-          message: message.createdAt == null ? '' : clock(message.createdAt!),
-          child: MessageContent(message: message, mine: mine),
-        ),
-        if (showTime && message.createdAt != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 2, 4, 0),
-            child: Text(clock(message.createdAt!), style: small),
-          ),
-        // « Envoyé » → « Vu » en fondu quand l'autre lit (MSG-08).
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 250),
-          child: seenLabel == null
-              ? const SizedBox.shrink()
-              : Padding(
-                  key: ValueKey(seenLabel),
-                  padding: const EdgeInsets.only(top: 4, right: 4),
-                  child: Text(seenLabel!, style: small),
-                ),
         ),
       ],
     );
@@ -74,13 +61,31 @@ class MessageRow extends StatelessWidget {
       animate: _isFresh(message),
       child: Padding(
         padding: const EdgeInsets.only(top: 4),
-        child: Row(
-          mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.end,
+        child: Column(
+          crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
           children: [
-            if (!mine) _SenderAvatar(sender: sender, visible: showAvatar),
-            if (!mine) const SizedBox(width: 8),
-            Flexible(child: body),
+            if (showSender)
+              Padding(
+                padding: EdgeInsets.only(left: indent, bottom: 2),
+                child: Text(sender?.displayName ?? '', style: small),
+              ),
+            bubble,
+            if (showTime && message.createdAt != null)
+              Padding(
+                padding: EdgeInsets.fromLTRB(indent, 2, 4, 0),
+                child: Text(clock(message.createdAt!), style: small),
+              ),
+            // « Envoyé » → « Vu » en fondu quand l'autre lit (MSG-08).
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: seenLabel == null
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      key: ValueKey(seenLabel),
+                      padding: const EdgeInsets.only(top: 4, right: 4),
+                      child: Text(seenLabel!, style: small),
+                    ),
+            ),
           ],
         ),
       ),

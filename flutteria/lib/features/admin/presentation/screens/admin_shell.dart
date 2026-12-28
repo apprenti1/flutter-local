@@ -39,7 +39,12 @@ class AdminShell extends ConsumerWidget {
             return Scaffold(
               backgroundColor: context.colors.surface,
               drawer: phone
-                  ? Drawer(child: AdminSidebar(location: location, onNavigate: () => Navigator.of(context).pop()))
+                  ? Drawer(
+                      // SafeArea : le menu ne passe ni sous la barre d’état ni sous les boutons Android.
+                      child: SafeArea(
+                        child: AdminSidebar(location: location, onNavigate: () => Navigator.of(context).pop()),
+                      ),
+                    )
                   : null,
               body: SafeArea(
                 child: Row(

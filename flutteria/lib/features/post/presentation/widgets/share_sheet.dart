@@ -49,7 +49,7 @@ class ShareSheet extends ConsumerWidget {
       final post = ref.watch(postByIdProvider(postId!));
       return ShareTarget(title: post?.caption ?? '', url: postShareUrl(postId!), thumbnailUrl: post?.thumbnailUrl);
     }
-    final spot = ref.watch(spotsByIdProvider)[spotId];
+    final spot = ref.watch(spotsByIdProvider.select((m) => m[spotId]));
     return ShareTarget(title: spot?.title ?? '', url: spotShareUrl(spotId!), thumbnailUrl: spot?.coverUrl);
   }
 
@@ -92,7 +92,7 @@ class _Preview extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: SizedBox.square(dimension: 48, child: NetworkMedia(url: target.thumbnailUrl)),
+            child: SizedBox.square(dimension: 48, child: NetworkMedia(url: target.thumbnailUrl, decodeSize: 48)),
           ),
           const SizedBox(width: 12),
           Expanded(

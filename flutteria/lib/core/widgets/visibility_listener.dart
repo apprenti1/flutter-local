@@ -47,8 +47,19 @@ class _VisibilityListenerState extends State<VisibilityListener> {
     _schedule();
   }
 
+  /// Une mesure déjà prévue pour la prochaine image.
+  bool _scheduled = false;
+
   /// Mesure après la prochaine image (la mise en page doit être terminée).
-  void _schedule() => SchedulerBinding.instance.addPostFrameCallback((_) => _measure());
+  /// Une seule mesure par image, même si la liste notifie plusieurs fois.
+  void _schedule() {
+    if (_scheduled) return;
+    _scheduled = true;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _scheduled = false;
+      _measure();
+    });
+  }
 
   void _measure() {
     if (!mounted) return;

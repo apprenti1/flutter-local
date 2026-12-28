@@ -58,13 +58,27 @@ class _VideoAutoPlayerState extends ConsumerState<VideoAutoPlayer> {
     _controller = controller;
     try {
       await controller.initialize();
+      // Libéré entre-temps (sorti de l'écran ou widget fermé) : on s'arrête.
+      if (_controller != controller) return;
       await controller.setLooping(true);
       await controller.setVolume(ref.read(videoMutedProvider) ? 0 : 1);
       if (mounted) setState(() {});
       _sync();
     } catch (_) {
-      if (mounted) setState(() => _failed = true); // poster + ▶, pas de crash
+      if (mounted && _controller == controller) setState(() => _failed = true); // poster + ▶, pas de crash
     }
+  }
+
+  /// Libère le lecteur d'une vidéo sortie de l'écran : un téléphone n'a que
+  /// quelques décodeurs vidéo matériels, et chaque lecteur garde des Mo de
+  /// tampons. Le poster reste affiché ; la vidéo se recharge si on revient.
+  void _release() {
+    final c = _controller;
+    if (c == null) return;
+    _pause();
+    _controller = null;
+    c.dispose();
+    if (mounted) setState(() {});
   }
 
   /// Joue si visible, sinon pause.
@@ -87,6 +101,7 @@ class _VideoAutoPlayerState extends ConsumerState<VideoAutoPlayer> {
 
   void _onVisibility(double fraction) {
     _visible = fraction >= 0.6;
+    if (fraction == 0) return _release();
     if (_visible) _ensureController();
     _sync();
   }

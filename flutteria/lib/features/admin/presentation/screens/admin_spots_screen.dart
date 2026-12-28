@@ -126,7 +126,7 @@ class _SpotsTable extends ConsumerWidget {
         _NameCell(spot: s),
         ToneChip(label: categoryLabel(l10n, s.category), icon: categoryIcon(s.category)),
         Text('${s.postCount}', style: const TextStyle(fontWeight: FontWeight.w600)),
-        Text(s.ratingCount == 0 ? '—' : '★ ${s.ratingAverage.toStringAsFixed(1)} (${s.ratingCount})'),
+        Text(s.ratingCount == 0 ? '—' : '★ ${adminRating(context, s.ratingAverage)} (${s.ratingCount})'),
         Row(
           children: [
             AppAvatar(url: creator.avatarUrl, size: 24),

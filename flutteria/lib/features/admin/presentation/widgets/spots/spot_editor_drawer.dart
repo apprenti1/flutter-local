@@ -118,7 +118,7 @@ class _SpotSummary extends ConsumerWidget {
                 spacing: 12,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text('★ ${spot.ratingAverage.toStringAsFixed(1)} (${spot.ratingCount})', style: const TextStyle(fontSize: 14)),
+                  Text('★ ${adminRating(context, spot.ratingAverage)} (${spot.ratingCount})', style: const TextStyle(fontSize: 14)),
                   Text(l10n.adminPostsCount(spot.postCount), style: const TextStyle(fontSize: 14)),
                   if (open > 0) ToneChip(label: l10n.adminRepOpenCount(open), tone: Tone.danger, icon: Icons.flag),
                 ],

@@ -280,7 +280,7 @@ class _ResultTile extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       leading: ClipRRect(
         borderRadius: BorderRadius.circular(round ? 18 : 8),
-        child: SizedBox.square(dimension: 36, child: NetworkMedia(url: result.image)),
+        child: SizedBox.square(dimension: 36, child: NetworkMedia(url: result.image, decodeSize: 36)),
       ),
       title: Text(result.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(result.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),

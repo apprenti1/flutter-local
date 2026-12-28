@@ -168,7 +168,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonComment => 'Comment';
 
   @override
-  String get commonBookmark => 'Bookmark';
+  String get commonBookmark => 'Save';
 
   @override
   String get commonRate => 'Rate';
@@ -469,11 +469,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feedTapToRate => 'Tap a star to rate this spot';
+  String get feedTapToRate => 'Rate this spot';
 
   @override
   String feedYouRated(int value) {
-    return 'You rated $value/5 · tap to change';
+    return 'Your rating: $value/5';
   }
 
   @override
@@ -499,19 +499,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedUnlike => 'Unlike';
 
   @override
-  String get feedSaveSpot => 'Bookmark the spot';
+  String get feedSaveSpot => 'Save';
 
   @override
-  String get feedUnsaveSpot => 'Remove the spot bookmark';
+  String get feedUnsaveSpot => 'Unsave';
 
   @override
   String feedSaved(String spot) {
-    return 'Bookmarked: $spot';
+    return 'Saved: $spot';
   }
 
   @override
   String feedUnsaved(String spot) {
-    return 'Bookmark removed: $spot';
+    return 'Unsaved: $spot';
   }
 
   @override
@@ -740,7 +740,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get immersiveCreate => 'Create a post';
 
   @override
-  String get immersiveBookmark => 'Bookmark';
+  String get immersiveBookmark => 'Save';
 
   @override
   String get immersiveSpot => 'Spot';
@@ -829,7 +829,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapToggleList => 'Show or hide the list';
 
   @override
-  String get ratingTapToRate => 'Tap a star to rate this spot';
+  String get ratingTapToRate => 'Rate this spot';
 
   @override
   String ratingThanks(int value) {
@@ -838,7 +838,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ratingYouGave(int value) {
-    return 'You gave $value/5 · tap to change';
+    return 'Your rating: $value/5';
   }
 
   @override
@@ -960,13 +960,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spotSaved => 'Saved';
 
   @override
-  String get spotSavedToast => 'Spot added to your bookmarks';
+  String get spotSavedToast => 'Spot saved';
 
   @override
   String get spotSeeOnMap => 'See on map';
 
   @override
-  String get spotUnsavedToast => 'Spot removed from your bookmarks';
+  String get spotUnsavedToast => 'Spot unsaved';
 
   @override
   String spotVideosCount(int count) {
@@ -1516,7 +1516,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTabCreated => 'Spots created';
 
   @override
-  String get profileTabSaved => 'Bookmarks';
+  String get profileTabSaved => 'Saved';
 
   @override
   String get profileEmptyPosts => 'No posts';
@@ -1535,10 +1535,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create a spot by posting at a new place.';
 
   @override
-  String get profileEmptyFavs => 'No bookmarks';
+  String get profileEmptyFavs => 'No saved spots';
 
   @override
-  String get profileEmptyFavsHint => 'Tap a spot\'s bookmark to find it here.';
+  String get profileEmptyFavsHint => 'Save a spot to find it here.';
 
   @override
   String profileSpotPosts(int count) {
@@ -1788,10 +1788,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSignedInAs => 'Signed in as';
 
   @override
-  String get settingsMyBookmarks => 'My bookmarks';
-
-  @override
-  String get settingsAdminHint => 'Opens the moderation back office.';
+  String get settingsMyBookmarks => 'My saved spots';
 
   @override
   String get settingsOfflineSection => 'Offline';

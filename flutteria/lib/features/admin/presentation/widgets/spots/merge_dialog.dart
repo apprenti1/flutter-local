@@ -303,7 +303,7 @@ class _Summary extends ConsumerWidget {
             children: [
               Text(l10n.adminMergeSummary, style: const TextStyle(fontWeight: FontWeight.w700)),
               line(Icons.redo, l10n.adminMergeSPosts(source.postCount, target.title)),
-              line(Icons.star_outline, l10n.adminMergeSRatings(source.ratingCount + target.ratingCount, mergedRating(source, target).toStringAsFixed(1))),
+              line(Icons.star_outline, l10n.adminMergeSRatings(source.ratingCount + target.ratingCount, adminRating(context, mergedRating(source, target)))),
               if (tags.isNotEmpty) line(Icons.sell_outlined, l10n.adminMergeSTags(tags)),
               if (reports > 0) line(Icons.flag_outlined, l10n.adminMergeSReports(reports)),
               line(Icons.delete_outline, l10n.adminMergeSDelete(source.title), color: colors.like),

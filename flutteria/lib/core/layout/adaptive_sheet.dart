@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'breakpoints.dart';
@@ -33,8 +35,11 @@ Future<T?> showAdaptiveSheet<T>(
     useRootNavigator: true,
     constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
     builder: (context) => Padding(
-      // Remonte la feuille au-dessus du clavier.
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      // Remonte la feuille au-dessus du clavier, sinon au-dessus de la barre
+      // de navigation Android (sans ça, la dernière ligne passe sous les boutons).
+      padding: EdgeInsets.only(
+        bottom: math.max(MediaQuery.viewInsetsOf(context).bottom, MediaQuery.paddingOf(context).bottom),
+      ),
       child: _SheetBody(title: title, builder: builder, showClose: false),
     ),
   );

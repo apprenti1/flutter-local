@@ -20,10 +20,13 @@ class SharedSpotCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final spots = ref.watch(spotsByIdProvider);
-    var spot = spots[spotId];
-    // Spot fusionné : on montre et on ouvre le spot conservé (SPOT-27).
-    if (spot != null && spot.isMerged && spot.mergedInto != null) spot = spots[spot.mergedInto!];
+    // `select` : la carte ne se reconstruit que si CE spot change.
+    final spot = ref.watch(spotsByIdProvider.select((spots) {
+      final spot = spots[spotId];
+      // Spot fusionné : on montre et on ouvre le spot conservé (SPOT-27).
+      if (spot != null && spot.isMerged && spot.mergedInto != null) return spots[spot.mergedInto!];
+      return spot;
+    }));
     if (spot == null) return const UnavailableCard();
     final l10n = context.l10n;
     final colors = context.colors;
@@ -41,7 +44,7 @@ class SharedSpotCard extends ConsumerWidget {
       width: 220,
       onTap: () => context.openSpot(target),
       children: [
-        SizedBox(height: 112, width: double.infinity, child: NetworkMedia(url: spot.coverUrl)),
+        SizedBox(height: 112, width: double.infinity, child: NetworkMedia(url: spot.coverUrl, decodeSize: 280)),
         Padding(
           padding: const EdgeInsets.all(10),
           child: Column(
@@ -119,7 +122,7 @@ class _PostCardBody extends ConsumerWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              NetworkMedia(url: post.thumbnailUrl),
+              NetworkMedia(url: post.thumbnailUrl, decodeSize: 280),
               if (post.hasVideo)
                 const Positioned(top: 8, right: 8,
                     child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 22)),

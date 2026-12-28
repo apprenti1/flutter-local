@@ -9,6 +9,12 @@ import '../theme/spot_colors.dart';
 /// - Mobile : `CachedNetworkImage` (cache disque, images visibles hors ligne, OFF-02).
 /// - Web : `Image.network` en élément HTML `<img>` : les images d'autres
 ///   domaines s'affichent même sans en-têtes CORS.
+///
+/// Décodage à la taille affichée : une photo de post fait 1080×1350 ; la
+/// décoder entière pour un avatar de 32 px gaspille ~6 Mo de mémoire et du
+/// temps de décodage à chaque défilement. [decodeSize] (ou, par défaut, la plus
+/// grande de [width] et [height] quand les deux sont donnés) fixe la largeur de décodage, multipliée par la
+/// densité de l'écran. Sans taille connue (plein écran), l'image reste entière.
 class NetworkMedia extends StatelessWidget {
   const NetworkMedia({
     super.key,
@@ -17,6 +23,7 @@ class NetworkMedia extends StatelessWidget {
     this.width,
     this.height,
     this.fallbackIcon = Icons.image_outlined,
+    this.decodeSize,
   });
 
   final String? url;
@@ -26,6 +33,23 @@ class NetworkMedia extends StatelessWidget {
 
   /// Icône affichée sans URL ou en cas d'erreur (ex. icône de catégorie).
   final IconData fallbackIcon;
+
+  /// Plus grand côté affiché, en pixels logiques (ex. 48 pour une vignette).
+  final double? decodeSize;
+
+  /// Largeur de décodage en pixels physiques, ou null pour l'image entière.
+  int? _cacheWidth(BuildContext context) {
+    final size = decodeSize ?? _largest(width, height);
+    if (size == null || !size.isFinite) return null;
+    return (size * MediaQuery.devicePixelRatioOf(context)).round();
+  }
+
+  /// Seulement si les deux côtés sont connus (une hauteur seule ne dit rien
+  /// de la largeur, souvent tout l'écran).
+  static double? _largest(double? a, double? b) {
+    if (a == null || b == null) return null;
+    return a > b ? a : b;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +72,7 @@ class NetworkMedia extends StatelessWidget {
       fit: fit,
       width: width,
       height: height,
+      memCacheWidth: _cacheWidth(context),
       fadeInDuration: const Duration(milliseconds: 150),
       placeholder: (_, _) => _Fallback(width: width, height: height),
       errorWidget: (_, _, _) => _Fallback(icon: fallbackIcon, width: width, height: height),
@@ -72,4 +97,17 @@ class _Fallback extends StatelessWidget {
       child: icon == null ? null : Icon(icon, color: context.colors.muted),
     );
   }
+}
+
+/// `flightShuttleBuilder` des Hero d'images : pendant le vol on montre
+/// l'image de départ, déjà décodée. Celle d'arrivée est décodée à une autre
+/// taille (vignette → plein écran) et serait encore un carré gris.
+Widget heroShuttleFromSource(
+  BuildContext flightContext,
+  Animation<double> animation,
+  HeroFlightDirection direction,
+  BuildContext fromHeroContext,
+  BuildContext toHeroContext,
+) {
+  return (fromHeroContext.widget as Hero).child;
 }
