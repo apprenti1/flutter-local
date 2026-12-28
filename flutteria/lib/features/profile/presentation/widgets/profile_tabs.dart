@@ -137,7 +137,7 @@ class _PostsTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return AsyncValueView<List<Post>>(
-      value: ref.watch(postsByAuthorProvider(uid)),
+      value: ref.watch(profilePostsProvider(uid)),
       onRetry: () => ref.invalidate(postsByAuthorProvider(uid)),
       loading: const _Loading(),
       data: (posts) => posts.isEmpty

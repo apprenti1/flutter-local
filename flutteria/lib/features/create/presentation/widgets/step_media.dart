@@ -208,6 +208,7 @@ String mediaIssueText(BuildContext context, MediaIssue issue) {
     MediaIssueCode.videoTooLarge => l10n.createErrorVideoBig(MediaRules.maxVideoBytes ~/ (1024 * 1024)),
     MediaIssueCode.unreadable => l10n.createErrorVideoUnreadable(issue.fileName),
     MediaIssueCode.pickFailed => l10n.createErrorPick,
+    MediaIssueCode.pickDenied => l10n.createErrorPickDenied,
   };
 }
 

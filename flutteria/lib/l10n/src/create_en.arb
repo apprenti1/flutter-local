@@ -23,6 +23,7 @@
   "createErrorVideoBig": "Video too large: {n} MB maximum.",
   "createErrorVideoUnreadable": "Can't read this video {f}.",
   "createErrorPick": "Can't open the camera or the gallery.",
+  "createErrorPickDenied": "Access denied. Allow SpotShare to use the camera and photos in your phone settings.",
   "createAnnotateHint": "Draw on the photo to annotate it",
   "createVideoNoAnnot": "Videos can't be annotated: preview only.",
   "createBrushColor": "Brush color",
