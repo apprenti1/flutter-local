@@ -10,6 +10,15 @@ soit « maintenant » (l'app a l'air fraîche à chaque lancement).
 - les signalements ont l'id <targetType>_<targetId>_<reporterId> (MOD-09) ;
 - les notifications like et follow ont un id déterministe (NOTIF-05).
 """
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# .env du serveur (PUBLIC_URL, UPLOAD_DIR) : sert à trouver les vraies photos de démo.
+SERVER_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(SERVER_DIR / ".env")
+
 
 # Mot de passe de tous les comptes de test (émulateur Auth). E-mail : <uid>@spotshare.test
 TEST_PASSWORD = "spotshare-demo"
@@ -17,6 +26,9 @@ EMAIL_DOMAIN = "spotshare.test"
 
 
 def photo(seed: str, w: int = 1080, h: int = 1350) -> str:
+    """Vraie photo du lieu si demo_photos.py l'a téléchargée, sinon une photo aléatoire."""
+    if (SERVER_DIR / os.environ.get("UPLOAD_DIR", "uploads") / "demo" / f"{seed}.jpg").exists():
+        return f"{os.environ.get('PUBLIC_URL', '').rstrip('/')}/uploads/demo/{seed}.jpg"
     return f"https://picsum.photos/seed/{seed}/{w}/{h}"
 
 
