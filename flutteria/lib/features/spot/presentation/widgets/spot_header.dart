@@ -34,6 +34,7 @@ class SpotCover extends StatelessWidget {
           children: [
             Hero(
               tag: 'spot-cover-${spot.id}',
+              flightShuttleBuilder: heroShuttleFromSource,
               child: NetworkMedia(url: spot.coverUrl, fallbackIcon: categoryIcon(spot.category)),
             ),
             const DecoratedBox(

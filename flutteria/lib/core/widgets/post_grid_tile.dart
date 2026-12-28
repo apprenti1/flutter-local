@@ -18,7 +18,8 @@ class PostGridTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget image = NetworkMedia(url: post.thumbnailUrl);
+    // Vignette d'environ un tiers d'écran : décodée à 200 px logiques, pas 1080.
+    Widget image = NetworkMedia(url: post.thumbnailUrl, decodeSize: 200);
     if (heroTag != null) image = Hero(tag: heroTag!, child: image);
     return GestureDetector(
       onTap: onTap,

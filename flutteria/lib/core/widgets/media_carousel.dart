@@ -86,7 +86,7 @@ class _MediaPage extends StatelessWidget {
       // n'est pas encore prêt et donnerait une image noire (web surtout).
       flightShuttleBuilder: media.isVideo
           ? (_, _, _, _, _) => NetworkMedia(url: media.posterUrl, fit: fit)
-          : null,
+          : heroShuttleFromSource,
       child: child,
     );
   }

@@ -96,7 +96,7 @@ class _ThumbnailStrip extends StatelessWidget {
             child: AspectRatio(
               aspectRatio: 1,
               child: i < urls.length
-                  ? ClipRRect(borderRadius: BorderRadius.circular(6), child: NetworkMedia(url: urls[i]))
+                  ? ClipRRect(borderRadius: BorderRadius.circular(6), child: NetworkMedia(url: urls[i], decodeSize: 160))
                   : const SizedBox.shrink(),
             ),
           ),
