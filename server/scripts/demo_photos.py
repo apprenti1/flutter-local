@@ -63,7 +63,8 @@ def photos_of(client: httpx.Client, category: str) -> list[dict]:
     good = []
     for page in data.get("query", {}).get("pages", {}).values():
         info = (page.get("imageinfo") or [{}])[0]
-        if info.get("width", 0) >= 900 and info.get("thumburl", "").lower().endswith((".jpg", ".jpeg")):
+        # Photos JPEG seulement (pas les cartes SVG ni les plans), assez grandes
+        if info.get("width", 0) >= 900 and page["title"].lower().endswith((".jpg", ".jpeg")) and info.get("thumburl"):
             good.append({"title": page["title"], "info": info})
     return sorted(good, key=lambda g: g["title"])
 
