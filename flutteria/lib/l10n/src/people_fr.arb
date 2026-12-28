@@ -283,6 +283,8 @@
   "settingsAdminHint": "Ouvre le back-office de modération.",
   "settingsOfflineSection": "Hors ligne",
   "settingsOffline": "Simuler le mode hors ligne",
+  "settingsLockPortrait": "Verrouiller en portrait",
+  "settingsLockPortraitHint": "L'app reste à la verticale même si le téléphone pivote.",
   "settingsOfflineHint": "Les posts et messages attendent le retour du réseau.",
   "settingsOfflineOn": "Mode hors ligne activé",
   "settingsOfflineOff": "De retour en ligne",

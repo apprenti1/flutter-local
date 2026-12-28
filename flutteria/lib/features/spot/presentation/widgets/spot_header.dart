@@ -120,7 +120,7 @@ class SpotAddressLine extends ConsumerWidget {
   }
 }
 
-/// Étoiles + « 4,8 · 211 avis », puis « 2 post(s) · 1 vidéo(s) ».
+/// Étoiles + « 4,8 · 211 avis · 2 posts · 1 vidéo ».
 class SpotRatingLine extends ConsumerWidget {
   const SpotRatingLine({super.key, required this.spot});
 
@@ -149,7 +149,8 @@ class SpotRatingLine extends ConsumerWidget {
           style: muted,
         ),
         Text(
-          [l10n.spotPostsCount(posts.length), if (videos > 0) l10n.spotVideosCount(videos)].join(' · '),
+          // Même séparateur « · » que devant le nombre d'avis.
+          ['', l10n.spotPostsCount(posts.length), if (videos > 0) l10n.spotVideosCount(videos)].join(' · ').trim(),
           style: muted,
         ),
       ],

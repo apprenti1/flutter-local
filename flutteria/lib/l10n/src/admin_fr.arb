@@ -668,7 +668,7 @@
     }
   },
   "adminPostsTitle": "Posts",
-  "adminPostsSubtitle": "{n} posts · {h} masqué(s)",
+  "adminPostsSubtitle": "{n} posts · {h, plural, =0{0 masqué} =1{1 masqué} other{{h} masqués}}",
   "@adminPostsSubtitle": {
     "placeholders": {
       "n": {
@@ -744,7 +744,7 @@
   "adminMediaPrev": "Média précédent",
   "adminMediaNext": "Média suivant",
   "adminUsersTitle": "Utilisateurs",
-  "adminUsersSubtitle": "{n} comptes · {s} suspendu(s)",
+  "adminUsersSubtitle": "{n} comptes · {s, plural, =0{0 suspendu} =1{1 suspendu} other{{s} suspendus}}",
   "@adminUsersSubtitle": {
     "placeholders": {
       "n": {
@@ -832,7 +832,7 @@
   "adminUserNoPosts": "Aucun post",
   "adminUserRole": "Rôle",
   "adminUserSuggestions": "Propositions envoyées",
-  "adminUserSugStats": "{p} en attente · {a} approuvée(s) · {rj} refusée(s)",
+  "adminUserSugStats": "{p} en attente · {a, plural, =0{0 approuvée} =1{1 approuvée} other{{a} approuvées}} · {rj, plural, =0{0 refusée} =1{1 refusée} other{{rj} refusées}}",
   "@adminUserSugStats": {
     "placeholders": {
       "p": {
@@ -879,7 +879,7 @@
   "adminAuditPeriodWeek": "7 derniers jours",
   "adminAuditSearch": "Rechercher dans le journal…",
   "adminAuditExport": "Copier en CSV",
-  "adminAuditExported": "{n} entrée(s) copiée(s) au format CSV dans le presse-papiers",
+  "adminAuditExported": "{n, plural, =0{0 entrée copiée au format CSV dans le presse-papiers} =1{1 entrée copiée au format CSV dans le presse-papiers} other{{n} entrées copiées au format CSV dans le presse-papiers}}",
   "@adminAuditExported": {
     "placeholders": {
       "n": {
@@ -1140,7 +1140,7 @@
       }
     }
   },
-  "adminMetaPosts": "{n} post(s) déplacé(s)",
+  "adminMetaPosts": "{n, plural, =0{0 post déplacé} =1{1 post déplacé} other{{n} posts déplacés}}",
   "@adminMetaPosts": {
     "placeholders": {
       "n": {
@@ -1156,7 +1156,7 @@
       }
     }
   },
-  "adminMetaCount": "{n} signalement(s)",
+  "adminMetaCount": "{n, plural, =0{0 signalement} =1{1 signalement} other{{n} signalements}}",
   "@adminMetaCount": {
     "placeholders": {
       "n": {
@@ -1187,7 +1187,7 @@
     }
   },
   "adminSetImpact": "Impact des réglages",
-  "adminSetImpactHide": "{n} post(s) visible(s) atteignent déjà ce seuil de signaleurs",
+  "adminSetImpactHide": "{n, plural, =0{Aucun post visible n'atteint ce seuil de signaleurs} =1{1 post visible atteint déjà ce seuil de signaleurs} other{{n} posts visibles atteignent déjà ce seuil de signaleurs}}",
   "@adminSetImpactHide": {
     "placeholders": {
       "n": {
@@ -1197,7 +1197,7 @@
   },
   "adminSetImpactNoneHide": "Aucun post visible n'atteint ce seuil de signalements",
   "adminSetImpactOff": "Masquage automatique désactivé : seuls les modérateurs masquent les posts",
-  "adminSetImpactPending": "{n} proposition(s) en attente à traiter",
+  "adminSetImpactPending": "{n, plural, =0{0 proposition en attente à traiter} =1{1 proposition en attente à traiter} other{{n} propositions en attente à traiter}}",
   "@adminSetImpactPending": {
     "placeholders": {
       "n": {

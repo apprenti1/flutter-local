@@ -1,5 +1,6 @@
 // Recherche globale de la barre du haut (maquette `renderSearch`) : spots,
 // posts et utilisateurs, 5 résultats par groupe, flèches et Entrée.
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -149,7 +150,8 @@ class _AdminGlobalSearchState extends ConsumerState<AdminGlobalSearch> {
               context,
               hint: context.l10n.adminSearchPlaceholder,
               prefixIcon: Icon(Icons.search, size: 20, color: context.colors.muted),
-              suffix: const _KbdHint(),
+              // Raccourci clavier affiché seulement sur ordinateur (pas de Ctrl sur téléphone).
+              suffix: _KbdHint.visible ? const _KbdHint() : null,
             ).copyWith(fillColor: context.colors.surface),
           ),
         ),
@@ -160,6 +162,9 @@ class _AdminGlobalSearchState extends ConsumerState<AdminGlobalSearch> {
 
 class _KbdHint extends StatelessWidget {
   const _KbdHint();
+
+  static bool get visible =>
+      kIsWeb || !(defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
   @override
   Widget build(BuildContext context) => Padding(

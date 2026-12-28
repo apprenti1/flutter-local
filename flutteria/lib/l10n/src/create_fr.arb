@@ -102,7 +102,7 @@
   "createNewSpot": "Créer un nouveau spot",
   "createNearbySpots": "Spots proches de vous",
   "createTabNearby": "Spots à proximité",
-  "createResults": "{n} résultat(s)",
+  "createResults": "{n, plural, =0{0 résultat} =1{1 résultat} other{{n} résultats}}",
   "@createResults": {
     "placeholders": {
       "n": {
@@ -113,7 +113,7 @@
   "createNoSpotFound": "Aucun spot trouvé : créez-le !",
   "createSelectedSpot": "Spot sélectionné",
   "createChangeSpot": "Changer de spot",
-  "createPostsCount": "{n} post(s)",
+  "createPostsCount": "{n, plural, =0{0 post} =1{1 post} other{{n} posts}}",
   "@createPostsCount": {
     "placeholders": {
       "n": {
@@ -190,7 +190,7 @@
   "createCaptionMax": "La légende ne doit pas dépasser 2200 caractères.",
   "createCaptionHint": "#hashtags et @mentions sont reconnus",
   "createNewSpotLabel": "Nouveau spot",
-  "createMediaSummary": "{p} photo(s) · {v} vidéo(s)",
+  "createMediaSummary": "{p, plural, =0{0 photo} =1{1 photo} other{{p} photos}} · {v, plural, =0{0 vidéo} =1{1 vidéo} other{{v} vidéos}}",
   "@createMediaSummary": {
     "placeholders": {
       "p": {

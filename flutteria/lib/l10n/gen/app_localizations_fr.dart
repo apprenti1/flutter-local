@@ -484,7 +484,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String feedRateStars(int value) {
-    return '$value étoile(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      value,
+      locale: localeName,
+      other: '$value étoiles',
+      one: '1 étoile',
+      zero: '0 étoile',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -753,7 +760,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String mapCount(int spots, int posts) {
-    return '$spots spot(s) · $posts post(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      spots,
+      locale: localeName,
+      other: '$spots spots',
+      one: '1 spot',
+      zero: '0 spot',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      posts,
+      locale: localeName,
+      other: '$posts posts',
+      one: '1 post',
+      zero: '0 post',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -890,7 +911,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String spotPostsCount(int count) {
-    return '$count post(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+      zero: '0 post',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -950,12 +978,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String spotVideosCount(int count) {
-    return '$count vidéo(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vidéos',
+      one: '1 vidéo',
+      zero: '0 vidéo',
+    );
+    return '$_temp0';
   }
 
   @override
   String suggestionDiffTitle(int count) {
-    return '$count modification(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifications',
+      one: '1 modification',
+      zero: '0 modification',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1164,7 +1206,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String createResults(int n) {
-    return '$n résultat(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n résultats',
+      one: '1 résultat',
+      zero: '0 résultat',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1178,7 +1227,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String createPostsCount(int n) {
-    return '$n post(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posts',
+      one: '1 post',
+      zero: '0 post',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1338,7 +1394,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String createMediaSummary(int p, int v) {
-    return '$p photo(s) · $v vidéo(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      p,
+      locale: localeName,
+      other: '$p photos',
+      one: '1 photo',
+      zero: '0 photo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      v,
+      locale: localeName,
+      other: '$v vidéos',
+      one: '1 vidéo',
+      zero: '0 vidéo',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -1759,6 +1829,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsOffline => 'Simuler le mode hors ligne';
 
   @override
+  String get settingsLockPortrait => 'Verrouiller en portrait';
+
+  @override
+  String get settingsLockPortraitHint =>
+      'L\'app reste à la verticale même si le téléphone pivote.';
+
+  @override
   String get settingsOfflineHint =>
       'Les posts et messages attendent le retour du réseau.';
 
@@ -1853,7 +1930,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String messagesUnreadCount(int n) {
-    return '$n non lu(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n non lus',
+      one: '1 non lu',
+      zero: '0 non lu',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3058,7 +3142,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminPostsSubtitle(int n, int h) {
-    return '$n posts · $h masqué(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      h,
+      locale: localeName,
+      other: '$h masqués',
+      one: '1 masqué',
+      zero: '0 masqué',
+    );
+    return '$n posts · $_temp0';
   }
 
   @override
@@ -3127,7 +3218,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminUsersSubtitle(int n, int s) {
-    return '$n comptes · $s suspendu(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      s,
+      locale: localeName,
+      other: '$s suspendus',
+      one: '1 suspendu',
+      zero: '0 suspendu',
+    );
+    return '$n comptes · $_temp0';
   }
 
   @override
@@ -3225,7 +3323,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminUserSugStats(int p, int a, int rj) {
-    return '$p en attente · $a approuvée(s) · $rj refusée(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      a,
+      locale: localeName,
+      other: '$a approuvées',
+      one: '1 approuvée',
+      zero: '0 approuvée',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      rj,
+      locale: localeName,
+      other: '$rj refusées',
+      one: '1 refusée',
+      zero: '0 refusée',
+    );
+    return '$p en attente · $_temp0 · $_temp1';
   }
 
   @override
@@ -3292,7 +3404,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminAuditExported(int n) {
-    return '$n entrée(s) copiée(s) au format CSV dans le presse-papiers';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n entrées copiées au format CSV dans le presse-papiers',
+      one: '1 entrée copiée au format CSV dans le presse-papiers',
+      zero: '0 entrée copiée au format CSV dans le presse-papiers',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3436,7 +3555,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminMetaPosts(int n) {
-    return '$n post(s) déplacé(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posts déplacés',
+      one: '1 post déplacé',
+      zero: '0 post déplacé',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3446,7 +3572,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminMetaCount(int n) {
-    return '$n signalement(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n signalements',
+      one: '1 signalement',
+      zero: '0 signalement',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3494,7 +3627,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminSetImpactHide(int n) {
-    return '$n post(s) visible(s) atteignent déjà ce seuil de signaleurs';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posts visibles atteignent déjà ce seuil de signaleurs',
+      one: '1 post visible atteint déjà ce seuil de signaleurs',
+      zero: 'Aucun post visible n\'atteint ce seuil de signaleurs',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3507,7 +3647,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminSetImpactPending(int n) {
-    return '$n proposition(s) en attente à traiter';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n propositions en attente à traiter',
+      one: '1 proposition en attente à traiter',
+      zero: '0 proposition en attente à traiter',
+    );
+    return '$_temp0';
   }
 
   @override

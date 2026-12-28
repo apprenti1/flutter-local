@@ -121,6 +121,13 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
       trackColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? c.primary : c.surface2,
       ),
+      // Éteint : pastille et contour bien visibles, en clair comme en sombre.
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? c.onPrimary : c.muted,
+      ),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? Colors.transparent : c.line,
+      ),
     ),
   );
 }

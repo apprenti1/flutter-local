@@ -290,7 +290,7 @@
       }
     }
   },
-  "feedRateStars": "{value} étoile(s)",
+  "feedRateStars": "{value, plural, =0{0 étoile} =1{1 étoile} other{{value} étoiles}}",
   "@feedRateStars": {
     "placeholders": {
       "value": {
@@ -442,7 +442,7 @@
   "immersiveEmpty": "Aucun post à afficher pour le moment",
   "mapAroundPin": "Autour du signet",
   "mapCategory": "Catégorie",
-  "mapCount": "{spots} spot(s) · {posts} post(s)",
+  "mapCount": "{spots, plural, =0{0 spot} =1{1 spot} other{{spots} spots}} · {posts, plural, =0{0 post} =1{1 post} other{{posts} posts}}",
   "@mapCount": {
     "placeholders": {
       "spots": {
@@ -552,7 +552,7 @@
   "spotNoPostsHint": "Soyez le premier à publier ici.",
   "spotNoReviews": "Pas encore d'avis",
   "spotNotFound": "Ce spot n'existe pas ou a été supprimé.",
-  "spotPostsCount": "{count} post(s)",
+  "spotPostsCount": "{count, plural, =0{0 post} =1{1 post} other{{count} posts}}",
   "@spotPostsCount": {
     "placeholders": {
       "count": {
@@ -584,7 +584,7 @@
   "spotSavedToast": "Spot ajouté à vos signets",
   "spotSeeOnMap": "Voir sur la carte",
   "spotUnsavedToast": "Spot retiré de vos signets",
-  "spotVideosCount": "{count} vidéo(s)",
+  "spotVideosCount": "{count, plural, =0{0 vidéo} =1{1 vidéo} other{{count} vidéos}}",
   "@spotVideosCount": {
     "placeholders": {
       "count": {
@@ -592,7 +592,7 @@
       }
     }
   },
-  "suggestionDiffTitle": "{count} modification(s)",
+  "suggestionDiffTitle": "{count, plural, =0{0 modification} =1{1 modification} other{{count} modifications}}",
   "@suggestionDiffTitle": {
     "placeholders": {
       "count": {
@@ -723,7 +723,7 @@
   "createNewSpot": "Créer un nouveau spot",
   "createNearbySpots": "Spots proches de vous",
   "createTabNearby": "Spots à proximité",
-  "createResults": "{n} résultat(s)",
+  "createResults": "{n, plural, =0{0 résultat} =1{1 résultat} other{{n} résultats}}",
   "@createResults": {
     "placeholders": {
       "n": {
@@ -734,7 +734,7 @@
   "createNoSpotFound": "Aucun spot trouvé : créez-le !",
   "createSelectedSpot": "Spot sélectionné",
   "createChangeSpot": "Changer de spot",
-  "createPostsCount": "{n} post(s)",
+  "createPostsCount": "{n, plural, =0{0 post} =1{1 post} other{{n} posts}}",
   "@createPostsCount": {
     "placeholders": {
       "n": {
@@ -811,7 +811,7 @@
   "createCaptionMax": "La légende ne doit pas dépasser 2200 caractères.",
   "createCaptionHint": "#hashtags et @mentions sont reconnus",
   "createNewSpotLabel": "Nouveau spot",
-  "createMediaSummary": "{p} photo(s) · {v} vidéo(s)",
+  "createMediaSummary": "{p, plural, =0{0 photo} =1{1 photo} other{{p} photos}} · {v, plural, =0{0 vidéo} =1{1 vidéo} other{{v} vidéos}}",
   "@createMediaSummary": {
     "placeholders": {
       "p": {
@@ -1130,6 +1130,8 @@
   "settingsAdminHint": "Ouvre le back-office de modération.",
   "settingsOfflineSection": "Hors ligne",
   "settingsOffline": "Simuler le mode hors ligne",
+  "settingsLockPortrait": "Verrouiller en portrait",
+  "settingsLockPortraitHint": "L'app reste à la verticale même si le téléphone pivote.",
   "settingsOfflineHint": "Les posts et messages attendent le retour du réseau.",
   "settingsOfflineOn": "Mode hors ligne activé",
   "settingsOfflineOff": "De retour en ligne",
@@ -1176,7 +1178,7 @@
   },
   "settingsLogoutBody": "Vous devrez vous reconnecter pour publier et voir vos messages.",
   "settingsVersion": "Version 1.0",
-  "messagesUnreadCount": "{n} non lu(s)",
+  "messagesUnreadCount": "{n, plural, =0{0 non lu} =1{1 non lu} other{{n} non lus}}",
   "@messagesUnreadCount": {
     "placeholders": {
       "n": {
@@ -1966,7 +1968,7 @@
     }
   },
   "adminPostsTitle": "Posts",
-  "adminPostsSubtitle": "{n} posts · {h} masqué(s)",
+  "adminPostsSubtitle": "{n} posts · {h, plural, =0{0 masqué} =1{1 masqué} other{{h} masqués}}",
   "@adminPostsSubtitle": {
     "placeholders": {
       "n": {
@@ -2042,7 +2044,7 @@
   "adminMediaPrev": "Média précédent",
   "adminMediaNext": "Média suivant",
   "adminUsersTitle": "Utilisateurs",
-  "adminUsersSubtitle": "{n} comptes · {s} suspendu(s)",
+  "adminUsersSubtitle": "{n} comptes · {s, plural, =0{0 suspendu} =1{1 suspendu} other{{s} suspendus}}",
   "@adminUsersSubtitle": {
     "placeholders": {
       "n": {
@@ -2130,7 +2132,7 @@
   "adminUserNoPosts": "Aucun post",
   "adminUserRole": "Rôle",
   "adminUserSuggestions": "Propositions envoyées",
-  "adminUserSugStats": "{p} en attente · {a} approuvée(s) · {rj} refusée(s)",
+  "adminUserSugStats": "{p} en attente · {a, plural, =0{0 approuvée} =1{1 approuvée} other{{a} approuvées}} · {rj, plural, =0{0 refusée} =1{1 refusée} other{{rj} refusées}}",
   "@adminUserSugStats": {
     "placeholders": {
       "p": {
@@ -2177,7 +2179,7 @@
   "adminAuditPeriodWeek": "7 derniers jours",
   "adminAuditSearch": "Rechercher dans le journal…",
   "adminAuditExport": "Copier en CSV",
-  "adminAuditExported": "{n} entrée(s) copiée(s) au format CSV dans le presse-papiers",
+  "adminAuditExported": "{n, plural, =0{0 entrée copiée au format CSV dans le presse-papiers} =1{1 entrée copiée au format CSV dans le presse-papiers} other{{n} entrées copiées au format CSV dans le presse-papiers}}",
   "@adminAuditExported": {
     "placeholders": {
       "n": {
@@ -2438,7 +2440,7 @@
       }
     }
   },
-  "adminMetaPosts": "{n} post(s) déplacé(s)",
+  "adminMetaPosts": "{n, plural, =0{0 post déplacé} =1{1 post déplacé} other{{n} posts déplacés}}",
   "@adminMetaPosts": {
     "placeholders": {
       "n": {
@@ -2454,7 +2456,7 @@
       }
     }
   },
-  "adminMetaCount": "{n} signalement(s)",
+  "adminMetaCount": "{n, plural, =0{0 signalement} =1{1 signalement} other{{n} signalements}}",
   "@adminMetaCount": {
     "placeholders": {
       "n": {
@@ -2485,7 +2487,7 @@
     }
   },
   "adminSetImpact": "Impact des réglages",
-  "adminSetImpactHide": "{n} post(s) visible(s) atteignent déjà ce seuil de signaleurs",
+  "adminSetImpactHide": "{n, plural, =0{Aucun post visible n'atteint ce seuil de signaleurs} =1{1 post visible atteint déjà ce seuil de signaleurs} other{{n} posts visibles atteignent déjà ce seuil de signaleurs}}",
   "@adminSetImpactHide": {
     "placeholders": {
       "n": {
@@ -2495,7 +2497,7 @@
   },
   "adminSetImpactNoneHide": "Aucun post visible n'atteint ce seuil de signalements",
   "adminSetImpactOff": "Masquage automatique désactivé : seuls les modérateurs masquent les posts",
-  "adminSetImpactPending": "{n} proposition(s) en attente à traiter",
+  "adminSetImpactPending": "{n, plural, =0{0 proposition en attente à traiter} =1{1 proposition en attente à traiter} other{{n} propositions en attente à traiter}}",
   "@adminSetImpactPending": {
     "placeholders": {
       "n": {

@@ -8,6 +8,7 @@ import 'package:flutteria/data/providers.dart';
 import 'package:flutteria/domain/entities/entities.dart';
 import 'package:flutteria/features/settings/presentation/providers/settings_providers.dart';
 import 'package:flutteria/features/settings/presentation/settings_routes.dart';
+import 'package:flutteria/features/settings/presentation/widgets/account_section.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -107,7 +108,7 @@ void main() {
     await pump(tester);
     final container = ProviderScope.containerOf(tester.element(find.byType(SettingsScreen)));
     expect(container.read(offlineSimulationProvider), isFalse);
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.descendant(of: find.byType(OfflineSwitchTile), matching: find.byType(Switch)));
     await tester.pumpAndSettle();
     expect(container.read(offlineSimulationProvider), isTrue);
     expect(find.text('Mode hors ligne activé'), findsOneWidget);

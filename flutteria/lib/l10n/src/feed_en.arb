@@ -15,7 +15,7 @@
   "feedTapToRate": "Tap a star to rate this spot",
   "feedYouRated": "You rated {value}/5 · tap to change",
   "feedRated": "Thanks! You rated {value}/5",
-  "feedRateStars": "{value} star(s)",
+  "feedRateStars": "{value, plural, =1{1 star} other{{value} stars}}",
   "feedYourRating": "Your rating",
   "feedUnlike": "Unlike",
   "feedSaveSpot": "Bookmark the spot",

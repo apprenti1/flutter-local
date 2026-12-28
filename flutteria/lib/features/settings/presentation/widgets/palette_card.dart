@@ -149,7 +149,7 @@ class PalettePreview extends ConsumerWidget {
             child: Text.rich(
               TextSpan(style: small, children: [
                 TextSpan(text: '${post?.likeCount ?? 842}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                TextSpan(text: ' · ${post?.hashtags.take(2).join(' ') ?? '#sunset'}', style: TextStyle(color: colors.primary)),
+                TextSpan(text: (post == null || post.hashtags.isNotEmpty) ? ' · ${post?.hashtags.take(2).join(' ') ?? '#sunset'}' : '', style: TextStyle(color: colors.primary)),
               ]),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

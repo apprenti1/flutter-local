@@ -42,6 +42,10 @@ class _MobileSettings extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
       children: [
         const AppearanceSection(),
+        if (OrientationLockTile.supported) ...[
+          const SizedBox(height: 16),
+          const SettingsGroup(children: [OrientationLockTile()]),
+        ],
         const SizedBox(height: 28),
         const LanguageSection(),
         const SizedBox(height: 28),

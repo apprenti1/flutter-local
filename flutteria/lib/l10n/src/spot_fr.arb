@@ -2,7 +2,7 @@
   "@@locale": "fr",
   "mapAroundPin": "Autour du signet",
   "mapCategory": "Catégorie",
-  "mapCount": "{spots} spot(s) · {posts} post(s)",
+  "mapCount": "{spots, plural, =0{0 spot} =1{1 spot} other{{spots} spots}} · {posts, plural, =0{0 post} =1{1 post} other{{posts} posts}}",
   "@mapCount": {
     "placeholders": {
       "spots": {
@@ -112,7 +112,7 @@
   "spotNoPostsHint": "Soyez le premier à publier ici.",
   "spotNoReviews": "Pas encore d'avis",
   "spotNotFound": "Ce spot n'existe pas ou a été supprimé.",
-  "spotPostsCount": "{count} post(s)",
+  "spotPostsCount": "{count, plural, =0{0 post} =1{1 post} other{{count} posts}}",
   "@spotPostsCount": {
     "placeholders": {
       "count": {
@@ -144,7 +144,7 @@
   "spotSavedToast": "Spot ajouté à vos signets",
   "spotSeeOnMap": "Voir sur la carte",
   "spotUnsavedToast": "Spot retiré de vos signets",
-  "spotVideosCount": "{count} vidéo(s)",
+  "spotVideosCount": "{count, plural, =0{0 vidéo} =1{1 vidéo} other{{count} vidéos}}",
   "@spotVideosCount": {
     "placeholders": {
       "count": {
@@ -152,7 +152,7 @@
       }
     }
   },
-  "suggestionDiffTitle": "{count} modification(s)",
+  "suggestionDiffTitle": "{count, plural, =0{0 modification} =1{1 modification} other{{count} modifications}}",
   "@suggestionDiffTitle": {
     "placeholders": {
       "count": {
