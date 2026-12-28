@@ -104,10 +104,15 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
     ),
+    // En sombre, le fond noir d'un dialogue se confondait avec une feuille
+    // ouverte dessous : fond un peu plus clair et fin contour.
     dialogTheme: DialogThemeData(
-      backgroundColor: c.bg,
+      backgroundColor: brightness == Brightness.dark ? c.surface : c.bg,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: brightness == Brightness.dark ? BorderSide(color: c.line) : BorderSide.none,
+      ),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,

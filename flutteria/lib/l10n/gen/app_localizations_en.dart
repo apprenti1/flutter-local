@@ -1375,20 +1375,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createNewSpotLabel => 'New spot';
 
   @override
-  String createMediaSummary(int p, int v) {
+  String createPhotosCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
-      p,
+      n,
       locale: localeName,
-      other: '$p photos',
+      other: '$n photos',
       one: '1 photo',
     );
-    String _temp1 = intl.Intl.pluralLogic(
-      v,
+    return '$_temp0';
+  }
+
+  @override
+  String createVideosCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
       locale: localeName,
-      other: '$v videos',
+      other: '$n videos',
       one: '1 video',
     );
-    return '$_temp0 · $_temp1';
+    return '$_temp0';
   }
 
   @override
@@ -1894,7 +1899,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You will need to log in again to post and see your messages.';
 
   @override
-  String get settingsVersion => 'Version 1.0';
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
 
   @override
   String messagesUnreadCount(int n) {

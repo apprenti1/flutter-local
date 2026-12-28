@@ -388,7 +388,8 @@
   "createCaptionMax": "Caption must be 2200 characters or fewer.",
   "createCaptionHint": "#hashtags and @mentions are recognised",
   "createNewSpotLabel": "New spot",
-  "createMediaSummary": "{p, plural, =1{1 photo} other{{p} photos}} · {v, plural, =1{1 video} other{{v} videos}}",
+  "createPhotosCount": "{n, plural, =1{1 photo} other{{n} photos}}",
+  "createVideosCount": "{n, plural, =1{1 video} other{{n} videos}}",
   "createReady": "All set!",
   "createPublishOffline": "Publish offline",
   "createPublishing": "Publishing…",
@@ -528,7 +529,14 @@
   "settingsBoPosts": "published posts",
   "settingsLogoutTitle": "Log out of {handle}?",
   "settingsLogoutBody": "You will need to log in again to post and see your messages.",
-  "settingsVersion": "Version 1.0",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "messagesUnreadCount": "{n} unread",
   "messagesNew": "New message",
   "messagesSearchHint": "Search conversations",

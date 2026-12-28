@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/errors/failure.dart';
+import '../../../../core/offline/offline_providers.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/entities/entities.dart';
 import '../../domain/message_rules.dart';
@@ -103,6 +105,9 @@ class ChatSender extends Notifier<AsyncValue<void>> {
   Future<bool> send(MessageDraft draft) async {
     state = const AsyncLoading();
     try {
+      // Hors ligne (réel ou simulé dans les paramètres) : on n'essaie même
+      // pas, le message reste dans le champ avec « Réessayer » (MSG-15).
+      if (!ref.read(isOnlineProvider)) throw const NetworkFailure();
       await ref.read(conversationRepositoryProvider).send(conversationId, draft);
       lastFailed = null;
       state = const AsyncData(null);

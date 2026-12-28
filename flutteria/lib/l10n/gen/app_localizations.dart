@@ -2423,11 +2423,17 @@ abstract class AppLocalizations {
   /// **'Nouveau spot'**
   String get createNewSpotLabel;
 
-  /// No description provided for @createMediaSummary.
+  /// No description provided for @createPhotosCount.
   ///
   /// In fr, this message translates to:
-  /// **'{p, plural, =0{0 photo} =1{1 photo} other{{p} photos}} · {v, plural, =0{0 vidéo} =1{1 vidéo} other{{v} vidéos}}'**
-  String createMediaSummary(int p, int v);
+  /// **'{n, plural, =1{1 photo} other{{n} photos}}'**
+  String createPhotosCount(int n);
+
+  /// No description provided for @createVideosCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{1 vidéo} other{{n} vidéos}}'**
+  String createVideosCount(int n);
 
   /// No description provided for @createReady.
   ///
@@ -3266,8 +3272,8 @@ abstract class AppLocalizations {
   /// No description provided for @settingsVersion.
   ///
   /// In fr, this message translates to:
-  /// **'Version 1.0'**
-  String get settingsVersion;
+  /// **'Version {version}'**
+  String settingsVersion(String version);
 
   /// No description provided for @messagesUnreadCount.
   ///

@@ -75,9 +75,9 @@ class _ExistingSpot extends ConsumerWidget {
         else
           SpotPickRow(spot: spot, distanceKm: haversineKm(position, spot.location), selected: true),
         const SizedBox(height: 12),
-        FilledButton.tonal(
+        OutlinedButton(
           onPressed: ref.read(createPostProvider.notifier).changeSpot,
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
           child: Text(l10n.createChangeSpot),
         ),
       ],

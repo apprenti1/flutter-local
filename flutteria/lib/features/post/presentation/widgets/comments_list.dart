@@ -35,7 +35,7 @@ class CommentsList extends ConsumerWidget {
       data: (list) {
         if (list.isEmpty) {
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
+            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 24),
             child: Text(context.l10n.commentNone, textAlign: TextAlign.center, style: TextStyle(color: context.colors.muted)),
           );
         }

@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_database.dart';
 import 'drift_offline_queue.dart';
@@ -34,12 +35,26 @@ final connectivityProvider = StreamProvider<bool>((ref) async* {
 
 /// « Simuler le mode hors ligne » (Paramètres) : coupe le réseau de Firestore
 /// et met la file d'envoi en pause. Pratique pour la soutenance.
+///
+/// La valeur est aussi écrite dans les préférences ([kOfflineSimulationKey]) :
+/// la synchro en arrière-plan (autre isolat, sans Riverpod partagé) la lit
+/// pour ne rien envoyer pendant une simulation.
 class OfflineSimulation extends Notifier<bool> {
   @override
-  bool build() => false;
+  bool build() {
+    _persist(false); // la simulation repart coupée à chaque lancement
+    return false;
+  }
+
+  void _persist(bool simulate) => unawaited(
+    SharedPreferences.getInstance()
+        .then((prefs) => prefs.setBool(kOfflineSimulationKey, simulate))
+        .catchError((Object _) => false), // pas de plugin (tests)
+  );
 
   Future<void> set(bool simulate) async {
     state = simulate;
+    _persist(simulate);
     try {
       // Dans le try : sans Firebase initialisé (tests), `instance` lève aussi.
       final firestore = FirebaseFirestore.instance;
@@ -50,6 +65,8 @@ class OfflineSimulation extends Notifier<bool> {
     if (!simulate) unawaited(ref.read(syncServiceProvider).flush());
   }
 }
+
+const kOfflineSimulationKey = 'offlineSimulation';
 
 final offlineSimulationProvider = NotifierProvider<OfflineSimulation, bool>(OfflineSimulation.new);
 

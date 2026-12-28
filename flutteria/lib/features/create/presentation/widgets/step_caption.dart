@@ -164,7 +164,11 @@ class _Summary extends ConsumerWidget {
           _SummaryRow(
             icon: Icons.photo_library_outlined,
             label: l10n.createStepMedia,
-            value: l10n.createMediaSummary(photos, state.media.length - photos),
+            // « 1 photo », « 2 photos · 1 vidéo » : on n'affiche que ce qu'il y a.
+            value: [
+              if (photos > 0) l10n.createPhotosCount(photos),
+              if (state.media.length > photos) l10n.createVideosCount(state.media.length - photos),
+            ].join(' · '),
             onTap: () => notifier.goTo(1),
           ),
         ],

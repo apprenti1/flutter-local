@@ -128,5 +128,6 @@
   "settingsBoPosts": "published posts",
   "settingsLogoutTitle": "Log out of {handle}?",
   "settingsLogoutBody": "You will need to log in again to post and see your messages.",
-  "settingsVersion": "Version 1.0"
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {"placeholders": {"version": {"type": "String"}}}
 }

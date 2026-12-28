@@ -51,7 +51,7 @@ class AppShell extends ConsumerWidget {
     final tab = AppTab.values[navigationShell.currentIndex];
     _syncTabChangedByLink(ref, tab);
     final location = GoRouterState.of(context).uri.path;
-    final body = Column(children: [const OfflineBanner(), Expanded(child: navigationShell)]);
+    final body = OfflineBanner(child: navigationShell);
 
     if (context.isDesktop) {
       return Scaffold(

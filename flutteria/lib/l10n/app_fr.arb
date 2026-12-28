@@ -811,13 +811,18 @@
   "createCaptionMax": "La légende ne doit pas dépasser 2200 caractères.",
   "createCaptionHint": "#hashtags et @mentions sont reconnus",
   "createNewSpotLabel": "Nouveau spot",
-  "createMediaSummary": "{p, plural, =0{0 photo} =1{1 photo} other{{p} photos}} · {v, plural, =0{0 vidéo} =1{1 vidéo} other{{v} vidéos}}",
-  "@createMediaSummary": {
+  "createPhotosCount": "{n, plural, =1{1 photo} other{{n} photos}}",
+  "createVideosCount": "{n, plural, =1{1 vidéo} other{{n} vidéos}}",
+  "@createPhotosCount": {
     "placeholders": {
-      "p": {
+      "n": {
         "type": "int"
-      },
-      "v": {
+      }
+    }
+  },
+  "@createVideosCount": {
+    "placeholders": {
+      "n": {
         "type": "int"
       }
     }
@@ -1176,7 +1181,14 @@
     }
   },
   "settingsLogoutBody": "Vous devrez vous reconnecter pour publier et voir vos messages.",
-  "settingsVersion": "Version 1.0",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "messagesUnreadCount": "{n, plural, =0{0 non lu} =1{1 non lu} other{{n} non lus}}",
   "@messagesUnreadCount": {
     "placeholders": {

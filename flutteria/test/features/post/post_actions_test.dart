@@ -118,7 +118,8 @@ void main() {
     expect(p.pendingSync, isTrue);
     expect(p.authorId, 'me');
     expect(p.hashtags, ['paris']);
-    expect(p.media.single.url, '');
+    // Photo pas encore envoyée : affichée depuis le fichier local.
+    expect(p.media.single.url, 'file://k1');
     expect(container.read(pendingSpotTitlesProvider)['s-new'], 'Nouveau spot');
   });
 }
