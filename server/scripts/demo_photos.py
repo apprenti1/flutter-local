@@ -25,19 +25,34 @@ import config  # noqa: E402
 # Catégories Commons à essayer (dans l'ordre) → noms des photos de seed_data.py.
 # On passe par les catégories : la recherche plein texte de Commons est souvent saturée.
 CATEGORIES = [
-    (["Views from Le Perchoir", "Rooftops of Paris", "Roofs of Paris"], ["roof1", "roof2", "roof3", "roof4"]),
+    (["Views from Le Perchoir", "Roofs of Paris", "Rooftops of Paris", "Views of Paris from the Montparnasse Tower"], ["roof1", "roof2", "roof3", "roof4"]),
     (["Latte art", "Coffee cups"], ["coffee1", "coffee2", "coffee3"]),
-    (["Rue Dénoyez"], ["graff1", "graff2", "graff3"]),
+    (["Rue Dénoyez", "Graffiti in Belleville", "Street art in Paris"], ["graff1", "graff2", "graff3"]),
     (["Parc des Buttes-Chaumont"], ["park1", "park2", "park3"]),
     (["Le Train Bleu"], ["resto1", "resto2", "resto3"]),
     (["Canal Saint-Martin"], ["canal1", "canal2", "canal3"]),
-    (["Stairs of Sacré-Cœur Basilica", "Sacré-Cœur Basilica"], ["sacre1"]),
+    (["Basilique du Sacré-Cœur de Montmartre", "Sacré-Cœur, Paris", "Montmartre"], ["sacre1"]),
     (["Grand Bassin (Jardin du Luxembourg)", "Jardin du Luxembourg"], ["lux1", "lux2"]),
-    (["Invader (artist)"], ["invader1", "invader2"]),
+    (["Mosaics by Invader", "Invader (artist)"], ["invader1", "invader2"]),
     (["Pont Alexandre-III"], ["bridge1", "bridge2"]),
     (["Marché des Enfants-Rouges", "Marché des Enfants Rouges"], ["market1", "market2", "market3"]),
     (["Shop windows in Paris", "Coffee cups"], ["promo1"]),
 ]
+
+# Choix faits à la main parmi les catégories (meilleurs que le premier fichier venu)
+CHOSEN = {
+    "park1": "File:-Buttes-Chaumont-sybil-view.jpg",  # le temple de la Sibylle de la légende
+    "park2": "File:070421 Parc des Buttes Chaumont 002.jpg",
+    "park3": "File:050908 Paris 140i ButtesChaumont.JPG",
+    "resto1": "File:Le Train Bleu (Paris) - vue du salon (février 2023).jpg",
+    "resto2": "File:Le Train Bleu (vue intérieure) en février 2023.jpg",
+    "resto3": "File:Le Train Bleu, novembre 2019 (1).jpg",
+    "canal1": "File:A woman on the bank of the Canal Saint-Martin, 24 April 2013.jpg",
+    "canal2": "File:Along the Canal Saint-Martin in Paris 2011.jpg",
+    "bridge1": "File:2011 Pont Alexandre III Paris.JPG",
+    "bridge2": "File:0 Le pont Alexandre III - 8e arrondissement à Paris (1).JPG",
+    "invader1": "File:Space invader.jpg",
+}
 
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "SpotShareDemoSeed/1.0 (projet etudiant; photos de demonstration)"}
@@ -69,18 +84,38 @@ def photos_of(client: httpx.Client, category: str) -> list[dict]:
     return sorted(good, key=lambda g: g["title"])
 
 
+def chosen_photos(client: httpx.Client) -> dict[str, dict]:
+    data = _get(client, {"action": "query", "titles": "|".join(CHOSEN.values()),
+                         "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1080})
+    by_title = {p["title"]: p for p in data.get("query", {}).get("pages", {}).values() if p.get("imageinfo")}
+    # L'API normalise parfois les titres (espaces, majuscules)
+    for n in data.get("query", {}).get("normalized", []):
+        if n["to"] in by_title:
+            by_title[n["from"]] = by_title[n["to"]]
+    return {name: {"title": title, "info": by_title[title]["imageinfo"][0]}
+            for name, title in CHOSEN.items() if title in by_title}
+
+
 def main() -> None:
     out = config.UPLOAD_DIR / "demo"
     out.mkdir(parents=True, exist_ok=True)
     credits = {}
     with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as client:
+        chosen = chosen_photos(client)
         for categories, names in CATEGORIES:
-            results = []
+            found = []
             for category in categories:
-                results = photos_of(client, category)
-                if results:
+                found = photos_of(client, category)
+                if found:
                     break
-            for name, result in zip(names, results):
+            # Les photos choisies à la main d'abord, puis celles de la catégorie
+            used = {chosen[n]["title"] for n in names if n in chosen}
+            rest = iter(r for r in found if r["title"] not in used)
+            for name in names:
+                result = chosen.get(name) or next(rest, None)
+                if result is None:
+                    print(f"{name:10} : aucune image trouvée (photo aléatoire gardée)")
+                    continue
                 info = result["info"]
                 (out / f"{name}.jpg").write_bytes(client.get(info["thumburl"]).content)
                 meta = info.get("extmetadata", {})
@@ -91,8 +126,6 @@ def main() -> None:
                     "source": info.get("descriptionurl"),
                 }
                 print(f"{name:10} ← {result['title']}")
-            for name in names[len(results):]:
-                print(f"{name:10} : aucune image trouvée (photo aléatoire gardée)")
     (out / "CREDITS.json").write_text(json.dumps(credits, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
