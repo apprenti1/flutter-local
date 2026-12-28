@@ -29,7 +29,7 @@ void main() {
     expect(find.text('lea.explore'), findsWidgets);
     expect(find.text('Rue Dénoyez'), findsWidgets);
     expect(find.text('702 J\'aime'), findsOneWidget);
-    expect(find.text('Touchez une étoile pour noter ce spot'), findsOneWidget);
+    expect(find.text('Notez ce spot'), findsOneWidget);
     expect(find.text('Voir le commentaire'), findsOneWidget);
   });
 

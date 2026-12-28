@@ -93,7 +93,7 @@ class _MapChip extends ConsumerWidget {
   }
 }
 
-/// Boutons flottants de la carte mobile : « Poser un signet » (au centre de
+/// Boutons flottants de la carte mobile : « Poser un repère » (au centre de
 /// la carte, d'où `MapCamera.of`) et « Autour de moi ».
 class MapFloatingButtons extends ConsumerWidget {
   const MapFloatingButtons({super.key});

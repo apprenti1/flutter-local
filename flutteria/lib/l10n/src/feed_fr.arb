@@ -26,8 +26,8 @@
       }
     }
   },
-  "feedTapToRate": "Touchez une étoile pour noter ce spot",
-  "feedYouRated": "Vous avez donné {value}/5 · touchez pour modifier",
+  "feedTapToRate": "Notez ce spot",
+  "feedYouRated": "Votre note : {value}/5",
   "@feedYouRated": {
     "placeholders": {
       "value": {
@@ -53,9 +53,9 @@
   },
   "feedYourRating": "Votre note",
   "feedUnlike": "Je n'aime plus",
-  "feedSaveSpot": "Mettre un signet sur le spot",
-  "feedUnsaveSpot": "Retirer le signet du spot",
-  "feedSaved": "Signet ajouté : {spot}",
+  "feedSaveSpot": "Enregistrer",
+  "feedUnsaveSpot": "Retirer des enregistrements",
+  "feedSaved": "Enregistré : {spot}",
   "@feedSaved": {
     "placeholders": {
       "spot": {
@@ -63,7 +63,7 @@
       }
     }
   },
-  "feedUnsaved": "Signet retiré : {spot}",
+  "feedUnsaved": "Retiré des enregistrements : {spot}",
   "@feedUnsaved": {
     "placeholders": {
       "spot": {
@@ -190,7 +190,7 @@
   "shareGroup": "Groupe",
   "immersiveSound": "Son des vidéos",
   "immersiveCreate": "Créer un post",
-  "immersiveBookmark": "Signet",
+  "immersiveBookmark": "Enregistrer",
   "immersiveSpot": "Spot",
   "immersiveEmpty": "Aucun post à afficher pour le moment"
 }

@@ -66,11 +66,11 @@ void main() {
     expect(find.byType(ClusterBubble), findsNothing);
   });
 
-  testWidgets('poser un signet : le titre devient « Autour du signet »', (tester) async {
+  testWidgets('poser un repère : le titre devient « Autour du repère »', (tester) async {
     await pump(tester);
-    await tester.tap(find.text('Poser un signet'));
+    await tester.tap(find.text('Poser un repère'));
     await tester.pumpAndSettle();
-    expect(find.text('Autour du signet'), findsOneWidget);
+    expect(find.text('Autour du repère'), findsOneWidget);
     expect(find.byType(BookmarkPin), findsOneWidget);
   });
 

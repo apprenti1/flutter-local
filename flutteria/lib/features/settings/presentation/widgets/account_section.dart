@@ -15,7 +15,7 @@ import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../../profile/presentation/widgets/edit_profile_sheet.dart';
 import 'settings_common.dart';
 
-/// Compte (mobile) : modifier le profil, mes signets, back-office, déconnexion.
+/// Compte (mobile) : modifier le profil, mes spots enregistrés, back-office, déconnexion.
 class AccountSection extends ConsumerWidget {
   const AccountSection({super.key});
 
@@ -90,7 +90,7 @@ class _RoleTrailing extends StatelessWidget {
   }
 }
 
-/// « Mes signets » : ouvre mon profil directement sur l'onglet Signets.
+/// « Mes spots enregistrés » : ouvre mon profil sur l’onglet Enregistrés.
 void openMyBookmarks(BuildContext context, WidgetRef ref) {
   final uid = ref.read(currentUidProvider);
   if (uid == null) return;

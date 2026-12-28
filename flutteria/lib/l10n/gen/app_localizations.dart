@@ -368,7 +368,7 @@ abstract class AppLocalizations {
   /// No description provided for @commonBookmark.
   ///
   /// In fr, this message translates to:
-  /// **'Signet'**
+  /// **'Enregistrer'**
   String get commonBookmark;
 
   /// No description provided for @commonRate.
@@ -902,13 +902,13 @@ abstract class AppLocalizations {
   /// No description provided for @feedTapToRate.
   ///
   /// In fr, this message translates to:
-  /// **'Touchez une étoile pour noter ce spot'**
+  /// **'Notez ce spot'**
   String get feedTapToRate;
 
   /// No description provided for @feedYouRated.
   ///
   /// In fr, this message translates to:
-  /// **'Vous avez donné {value}/5 · touchez pour modifier'**
+  /// **'Votre note : {value}/5'**
   String feedYouRated(int value);
 
   /// No description provided for @feedRated.
@@ -938,25 +938,25 @@ abstract class AppLocalizations {
   /// No description provided for @feedSaveSpot.
   ///
   /// In fr, this message translates to:
-  /// **'Mettre un signet sur le spot'**
+  /// **'Enregistrer'**
   String get feedSaveSpot;
 
   /// No description provided for @feedUnsaveSpot.
   ///
   /// In fr, this message translates to:
-  /// **'Retirer le signet du spot'**
+  /// **'Retirer des enregistrements'**
   String get feedUnsaveSpot;
 
   /// No description provided for @feedSaved.
   ///
   /// In fr, this message translates to:
-  /// **'Signet ajouté : {spot}'**
+  /// **'Enregistré : {spot}'**
   String feedSaved(String spot);
 
   /// No description provided for @feedUnsaved.
   ///
   /// In fr, this message translates to:
-  /// **'Signet retiré : {spot}'**
+  /// **'Retiré des enregistrements : {spot}'**
   String feedUnsaved(String spot);
 
   /// No description provided for @feedLinkCopied.
@@ -1364,7 +1364,7 @@ abstract class AppLocalizations {
   /// No description provided for @immersiveBookmark.
   ///
   /// In fr, this message translates to:
-  /// **'Signet'**
+  /// **'Enregistrer'**
   String get immersiveBookmark;
 
   /// No description provided for @immersiveSpot.
@@ -1382,7 +1382,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapAroundPin.
   ///
   /// In fr, this message translates to:
-  /// **'Autour du signet'**
+  /// **'Autour du repère'**
   String get mapAroundPin;
 
   /// No description provided for @mapCategory.
@@ -1400,19 +1400,19 @@ abstract class AppLocalizations {
   /// No description provided for @mapDesktopHint.
   ///
   /// In fr, this message translates to:
-  /// **'Clic droit ou appui long sur la carte pour poser le signet.'**
+  /// **'Clic droit ou appui long sur la carte pour poser le repère.'**
   String get mapDesktopHint;
 
   /// No description provided for @mapDropPin.
   ///
   /// In fr, this message translates to:
-  /// **'Poser un signet'**
+  /// **'Poser un repère'**
   String get mapDropPin;
 
   /// No description provided for @mapLongPressHint.
   ///
   /// In fr, this message translates to:
-  /// **'Appui long sur la carte pour poser un signet'**
+  /// **'Appui long sur la carte pour poser un repère'**
   String get mapLongPressHint;
 
   /// No description provided for @mapNearMe.
@@ -1442,13 +1442,13 @@ abstract class AppLocalizations {
   /// No description provided for @mapPinLabel.
   ///
   /// In fr, this message translates to:
-  /// **'Signet'**
+  /// **'Repère'**
   String get mapPinLabel;
 
   /// No description provided for @mapPlacingHint.
   ///
   /// In fr, this message translates to:
-  /// **'Cliquez sur la carte pour poser le signet.'**
+  /// **'Cliquez sur la carte pour poser le repère.'**
   String get mapPlacingHint;
 
   /// No description provided for @mapRadius.
@@ -1496,7 +1496,7 @@ abstract class AppLocalizations {
   /// No description provided for @ratingTapToRate.
   ///
   /// In fr, this message translates to:
-  /// **'Touchez une étoile pour noter ce spot'**
+  /// **'Notez ce spot'**
   String get ratingTapToRate;
 
   /// No description provided for @ratingThanks.
@@ -1508,7 +1508,7 @@ abstract class AppLocalizations {
   /// No description provided for @ratingYouGave.
   ///
   /// In fr, this message translates to:
-  /// **'Vous avez donné {value}/5 · touchez pour modifier'**
+  /// **'Votre note : {value}/5'**
   String ratingYouGave(int value);
 
   /// No description provided for @ratingYours.
@@ -1712,7 +1712,7 @@ abstract class AppLocalizations {
   /// No description provided for @spotSavedToast.
   ///
   /// In fr, this message translates to:
-  /// **'Spot ajouté à vos signets'**
+  /// **'Spot enregistré'**
   String get spotSavedToast;
 
   /// No description provided for @spotSeeOnMap.
@@ -1724,7 +1724,7 @@ abstract class AppLocalizations {
   /// No description provided for @spotUnsavedToast.
   ///
   /// In fr, this message translates to:
-  /// **'Spot retiré de vos signets'**
+  /// **'Spot retiré des enregistrements'**
   String get spotUnsavedToast;
 
   /// No description provided for @spotVideosCount.
@@ -2642,7 +2642,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileTabSaved.
   ///
   /// In fr, this message translates to:
-  /// **'Signets'**
+  /// **'Enregistrés'**
   String get profileTabSaved;
 
   /// No description provided for @profileEmptyPosts.
@@ -2678,13 +2678,13 @@ abstract class AppLocalizations {
   /// No description provided for @profileEmptyFavs.
   ///
   /// In fr, this message translates to:
-  /// **'Aucun signet'**
+  /// **'Aucun spot enregistré'**
   String get profileEmptyFavs;
 
   /// No description provided for @profileEmptyFavsHint.
   ///
   /// In fr, this message translates to:
-  /// **'Touchez le signet d\'un spot pour le retrouver ici.'**
+  /// **'Enregistrez un spot pour le retrouver ici.'**
   String get profileEmptyFavsHint;
 
   /// No description provided for @profileSpotPosts.
@@ -3092,7 +3092,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMyBookmarks.
   ///
   /// In fr, this message translates to:
-  /// **'Mes signets'**
+  /// **'Mes spots enregistrés'**
   String get settingsMyBookmarks;
 
   /// No description provided for @settingsAdminHint.

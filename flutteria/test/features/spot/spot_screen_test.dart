@@ -110,7 +110,7 @@ void main() {
     await pump(tester, uid: 'tom');
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byType(MyRatingCard), 300);
-    expect(find.text('Touchez une étoile pour noter ce spot'), findsOneWidget);
+    expect(find.text('Notez ce spot'), findsOneWidget);
 
     // Les widgets de la page sont recréés si la page se reconstruit :
     // on garde les instances avant le tap pour comparer.
@@ -122,7 +122,7 @@ void main() {
     await tester.tap(stars.at(3)); // 4e étoile
     await tester.pump();
 
-    expect(find.text('Vous avez donné 4/5 · touchez pour modifier'), findsOneWidget);
+    expect(find.text('Votre note : 4/5'), findsOneWidget);
     expect(identical(tester.widget(find.byType(SpotMobileBody)), bodyBefore), isTrue);
     expect(identical(tester.widget(find.byType(SpotRatingLine, skipOffstage: false)), lineBefore), isTrue);
     verify(() => ratings.rate('s3', 4)).called(1);
