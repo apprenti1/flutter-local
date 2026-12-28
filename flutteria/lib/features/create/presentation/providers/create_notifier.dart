@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' show Offset;
 
 import 'package:collection/collection.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
@@ -104,6 +105,10 @@ class CreatePostNotifier extends Notifier<CreateState> {
     }
     try {
       await addFiles(await picker());
+    } on PlatformException catch (e) {
+      // image_picker : « camera_access_denied » / « photo_access_denied ».
+      final denied = e.code.contains('access_denied');
+      state = state.copyWith(mediaIssue: MediaIssue(denied ? MediaIssueCode.pickDenied : MediaIssueCode.pickFailed));
     } catch (_) {
       state = state.copyWith(mediaIssue: const MediaIssue(MediaIssueCode.pickFailed));
     }

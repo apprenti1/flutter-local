@@ -18,7 +18,7 @@
   "searchTagCount": "{count, plural, =1{1 post} other{{count} posts}}",
   "searchNoPostsYet": "No posts yet",
   "profilePosts": "posts",
-  "profileSpotsCreated": "spots created",
+  "profileSpotsCreated": "spots",
   "profileFollowers": "followers",
   "profileFollowing": "following",
   "profileFollowersCount": "{count} followers",

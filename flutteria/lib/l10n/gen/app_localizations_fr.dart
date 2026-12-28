@@ -1151,6 +1151,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createErrorPick => 'Impossible d\'ouvrir la caméra ou la galerie.';
 
   @override
+  String get createErrorPickDenied =>
+      'Accès refusé. Autorisez SpotShare à utiliser la caméra et les photos dans les réglages du téléphone.';
+
+  @override
   String get createAnnotateHint => 'Dessinez sur la photo pour l’annoter';
 
   @override

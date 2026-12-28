@@ -85,6 +85,7 @@
     }
   },
   "createErrorPick": "Impossible d'ouvrir la caméra ou la galerie.",
+  "createErrorPickDenied": "Accès refusé. Autorisez SpotShare à utiliser la caméra et les photos dans les réglages du téléphone.",
   "createAnnotateHint": "Dessinez sur la photo pour l’annoter",
   "createVideoNoAnnot": "Les vidéos ne s'annotent pas : aperçu seulement.",
   "createBrushColor": "Couleur du pinceau",

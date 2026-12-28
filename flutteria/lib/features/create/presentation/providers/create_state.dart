@@ -87,7 +87,7 @@ class DraftMedia {
 }
 
 /// Problème rencontré en ajoutant un média (traduit par l'écran).
-enum MediaIssueCode { tooMany, videoTooLong, imageTooLarge, videoTooLarge, unreadable, pickFailed }
+enum MediaIssueCode { tooMany, videoTooLong, imageTooLarge, videoTooLarge, unreadable, pickFailed, pickDenied }
 
 class MediaIssue {
   const MediaIssue(this.code, {this.fileName = '', this.duration});

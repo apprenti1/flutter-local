@@ -57,10 +57,10 @@ V = {
 USERS = [
     {"uid": "me", "displayName": "Elias", "handle": "elias", "avatarUrl": avatar(12), "bio": "Chasseur de cafés et de rooftops ☕🌆", "role": "admin", "status": "active", "createdAt": "2026-09-01T10:00:00Z"},
     {"uid": "lea", "displayName": "Léa Martin", "handle": "lea.explore", "avatarUrl": avatar(47), "bio": "Street art & balades", "role": "moderator", "status": "active", "createdAt": "2026-09-12T10:00:00Z"},
-    {"uid": "yanis", "displayName": "Yanis B.", "handle": "yanis.spots", "avatarUrl": avatar(33), "bio": "Paris by night", "role": "user", "status": "active", "createdAt": "2026-10-02T10:00:00Z"},
-    {"uid": "sarah", "displayName": "Sarah K.", "handle": "sarahk", "avatarUrl": avatar(45), "bio": "Foodie", "role": "user", "status": "active", "createdAt": "2026-10-15T10:00:00Z"},
-    {"uid": "tom", "displayName": "Tom Leroy", "handle": "tom.leroy", "avatarUrl": avatar(68), "bio": "Parcs & vélo", "role": "user", "status": "active", "createdAt": "2026-10-20T10:00:00Z"},
-    {"uid": "nina", "displayName": "Nina", "handle": "nina.nomad", "avatarUrl": avatar(25), "bio": "Toujours en vadrouille", "role": "user", "status": "active", "createdAt": "2026-11-03T10:00:00Z"},
+    {"uid": "yanis", "displayName": "Yanis B.", "handle": "yanis.spots", "avatarUrl": avatar(33), "bio": "Paris by night", "role": "user", "status": "active", "createdAt": "2026-09-15T10:00:00Z"},
+    {"uid": "sarah", "displayName": "Sarah K.", "handle": "sarahk", "avatarUrl": avatar(45), "bio": "Foodie", "role": "user", "status": "active", "createdAt": "2026-09-20T10:00:00Z"},
+    {"uid": "tom", "displayName": "Tom Leroy", "handle": "tom.leroy", "avatarUrl": avatar(68), "bio": "Parcs & vélo", "role": "user", "status": "active", "createdAt": "2026-09-18T10:00:00Z"},
+    {"uid": "nina", "displayName": "Nina", "handle": "nina.nomad", "avatarUrl": avatar(25), "bio": "Toujours en vadrouille", "role": "user", "status": "active", "createdAt": "2026-09-25T10:00:00Z"},
     {"uid": "spam", "displayName": "PromoDeals", "handle": "promo.deals", "avatarUrl": avatar(60), "bio": "Les meilleures promos !!!", "role": "user", "status": "suspended", "createdAt": "2026-12-01T10:00:00Z",
      "suspendedAt": "2026-12-02T10:05:00Z", "suspendedReason": "Compte qui poste des promos"},
 ]

@@ -12,6 +12,9 @@ Future<bool> showConfirmDialog(
   String? confirmLabel,
   bool destructive = false,
 }) async {
+  // On ferme le clavier d'abord : sinon, au retour du dialogue, le champ qui
+  // avait le focus le reprend et le clavier se rouvre tout seul.
+  FocusManager.instance.primaryFocus?.unfocus();
   final result = await showDialog<bool>(
     context: context,
     builder: (context) => ConfirmDialog(

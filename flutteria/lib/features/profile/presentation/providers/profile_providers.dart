@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../data/providers.dart';
 import '../../../../domain/entities/entities.dart';
+import '../../../post/presentation/providers/post_providers.dart';
 
 /// Les onglets du profil (PROF-15, PROF-16). Signets : son propre profil seulement.
 enum ProfileTab { posts, created, saved }
@@ -48,3 +49,13 @@ final mySavedSpotsProvider = Provider.autoDispose<AsyncValue<List<Spot>>>((ref) 
 final _myFavoritesProvider = StreamProvider.autoDispose.family<List<Favorite>, String>(
   (ref, uid) => ref.watch(favoriteRepositoryProvider).watchFavorites(uid),
 );
+
+/// Posts de la grille d'un profil : ceux encore en file d'envoi (hors ligne,
+/// badge « En attente ») en tête, puis ceux de Firestore.
+final profilePostsProvider = Provider.autoDispose.family<AsyncValue<List<Post>>, String>((ref, uid) {
+  final pending = ref.watch(pendingPostsProvider).values.where((p) => p.authorId == uid).toList();
+  return ref.watch(postsByAuthorProvider(uid)).whenData((posts) {
+    final sent = posts.where((p) => !pending.any((q) => q.id == p.id));
+    return [...pending, ...sent];
+  });
+});

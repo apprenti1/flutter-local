@@ -2003,6 +2003,12 @@ abstract class AppLocalizations {
   /// **'Impossible d\'ouvrir la caméra ou la galerie.'**
   String get createErrorPick;
 
+  /// No description provided for @createErrorPickDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès refusé. Autorisez SpotShare à utiliser la caméra et les photos dans les réglages du téléphone.'**
+  String get createErrorPickDenied;
+
   /// No description provided for @createAnnotateHint.
   ///
   /// In fr, this message translates to:

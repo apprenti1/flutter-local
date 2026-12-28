@@ -26,6 +26,9 @@ class OsmTiles extends ConsumerWidget {
       urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       userAgentPackageName: 'fr.hainu.flutteria',
       maxNativeZoom: 19,
+      // Thème sombre : tuiles inversées (filtre de flutter_map), sinon la
+      // carte reste blanche au milieu d'une app noire.
+      tileBuilder: Theme.of(context).brightness == Brightness.dark ? darkModeTileBuilder : null,
     );
   }
 }
@@ -37,8 +40,8 @@ class OsmAttribution extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SimpleAttributionLayer.singleLink(
     text: '© OpenStreetMap',
-    textStyle: const TextStyle(fontSize: 11, color: Color(0xFF0B76D1)),
-    backgroundColor: const Color(0xCCFFFFFF),
+    textStyle: TextStyle(fontSize: 11, color: context.colors.primary),
+    backgroundColor: context.colors.bg.withValues(alpha: 0.8),
   );
 }
 

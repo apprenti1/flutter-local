@@ -1140,6 +1140,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createErrorPick => 'Can\'t open the camera or the gallery.';
 
   @override
+  String get createErrorPickDenied =>
+      'Access denied. Allow SpotShare to use the camera and photos in your phone settings.';
+
+  @override
   String get createAnnotateHint => 'Draw on the photo to annotate it';
 
   @override
@@ -1501,7 +1505,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePosts => 'posts';
 
   @override
-  String get profileSpotsCreated => 'spots created';
+  String get profileSpotsCreated => 'spots';
 
   @override
   String get profileFollowers => 'followers';
