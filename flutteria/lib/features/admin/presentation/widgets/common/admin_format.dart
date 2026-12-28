@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../core/theme/spot_colors.dart';
 import '../../../../../domain/entities/entities.dart';
+import '../../../../../domain/usecases/format.dart';
 
 /// « 12 nov. 2026 » / « 12 Nov 2026 ».
 String adminDate(BuildContext context, DateTime? date) =>
@@ -24,6 +25,9 @@ String adminLongDay(BuildContext context, DateTime date) {
   final text = DateFormat.yMMMMEEEEd(context.languageCode).format(date.toLocal());
   return text[0].toUpperCase() + text.substring(1);
 }
+
+/// Note moyenne « 4,6 » (fr) / « 4.6 » (en), comme dans l'app.
+String adminRating(BuildContext context, double value) => formatRating(value, context.languageCode);
 
 /// Utilisateur d'un uid, ou un profil de repli « Compte inconnu ».
 AppUser userOrUnknown(BuildContext context, Map<String, AppUser> users, String? uid) =>
