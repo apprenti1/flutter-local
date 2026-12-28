@@ -27,13 +27,13 @@ import config  # noqa: E402
 CATEGORIES = [
     (["Views from Le Perchoir", "Roofs of Paris", "Rooftops of Paris", "Views of Paris from the Montparnasse Tower"], ["roof1", "roof2", "roof3", "roof4"]),
     (["Latte art", "Coffee cups"], ["coffee1", "coffee2", "coffee3"]),
-    (["Rue Dénoyez", "Graffiti in Belleville", "Street art in Paris"], ["graff1", "graff2", "graff3"]),
+    ([], ["graff1", "graff2", "graff3"]),
     (["Parc des Buttes-Chaumont"], ["park1", "park2", "park3"]),
     (["Le Train Bleu"], ["resto1", "resto2", "resto3"]),
     (["Canal Saint-Martin"], ["canal1", "canal2", "canal3"]),
     (["Basilique du Sacré-Cœur de Montmartre", "Sacré-Cœur, Paris", "Montmartre"], ["sacre1"]),
     (["Grand Bassin (Jardin du Luxembourg)", "Jardin du Luxembourg"], ["lux1", "lux2"]),
-    (["Mosaics by Invader", "Invader (artist)"], ["invader1", "invader2"]),
+    ([], ["invader1", "invader2"]),
     (["Pont Alexandre-III"], ["bridge1", "bridge2"]),
     (["Marché des Enfants-Rouges", "Marché des Enfants Rouges"], ["market1", "market2", "market3"]),
     (["Shop windows in Paris", "Coffee cups"], ["promo1"]),
@@ -52,6 +52,11 @@ CHOSEN = {
     "bridge1": "File:2011 Pont Alexandre III Paris.JPG",
     "bridge2": "File:0 Le pont Alexandre III - 8e arrondissement à Paris (1).JPG",
     "invader1": "File:Space invader.jpg",
+    "invader2": "File:Graffit in Paris.jpg",
+    # Street art : choisi à la main (la catégorie contient aussi des slogans politiques)
+    "graff1": "File:Belleville @ Paris (28829063754).jpg",
+    "graff2": "File:Mural in Ménilmontant (7514521338).jpg",
+    "graff3": "File:Bikes and street art cats - Flickr - ftrc.jpg",
 }
 
 API = "https://commons.wikimedia.org/w/api.php"
