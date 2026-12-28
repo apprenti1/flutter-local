@@ -12,6 +12,7 @@ Les auteurs et licences sont listés dans UPLOAD_DIR/demo/CREDITS.json.
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import httpx
@@ -21,42 +22,50 @@ sys.path.insert(0, str(SERVER_DIR))
 os.chdir(SERVER_DIR)
 import config  # noqa: E402
 
-# Recherche Commons → noms des photos de seed_data.py (une image différente par nom)
-QUERIES = {
-    "Le Perchoir Paris rooftop terrace": ["roof1", "roof2", "roof3", "roof4"],
-    "café latte art cup": ["coffee1", "coffee2", "coffee3"],
-    "Rue Dénoyez graffiti": ["graff1", "graff2", "graff3"],
-    "Parc des Buttes-Chaumont": ["park1", "park2", "park3"],
-    "Le Train Bleu restaurant Gare de Lyon": ["resto1", "resto2", "resto3"],
-    "Canal Saint-Martin Paris": ["canal1", "canal2", "canal3"],
-    "Sacré-Cœur Montmartre escaliers": ["sacre1"],
-    "Jardin du Luxembourg bassin": ["lux1", "lux2"],
-    "Space Invader mosaic Paris": ["invader1", "invader2"],
-    "Pont Alexandre III": ["bridge1", "bridge2"],
-    "Marché des Enfants Rouges": ["market1", "market2", "market3"],
-    "shop window sale sign": ["promo1"],
-}
-# Si la recherche précise ne donne rien, une plus large
-FALLBACK = {"Le Perchoir Paris rooftop terrace": "Paris rooftops view"}
+# Catégories Commons à essayer (dans l'ordre) → noms des photos de seed_data.py.
+# On passe par les catégories : la recherche plein texte de Commons est souvent saturée.
+CATEGORIES = [
+    (["Views from Le Perchoir", "Rooftops of Paris", "Roofs of Paris"], ["roof1", "roof2", "roof3", "roof4"]),
+    (["Latte art", "Coffee cups"], ["coffee1", "coffee2", "coffee3"]),
+    (["Rue Dénoyez"], ["graff1", "graff2", "graff3"]),
+    (["Parc des Buttes-Chaumont"], ["park1", "park2", "park3"]),
+    (["Le Train Bleu"], ["resto1", "resto2", "resto3"]),
+    (["Canal Saint-Martin"], ["canal1", "canal2", "canal3"]),
+    (["Stairs of Sacré-Cœur Basilica", "Sacré-Cœur Basilica"], ["sacre1"]),
+    (["Grand Bassin (Jardin du Luxembourg)", "Jardin du Luxembourg"], ["lux1", "lux2"]),
+    (["Invader (artist)"], ["invader1", "invader2"]),
+    (["Pont Alexandre-III"], ["bridge1", "bridge2"]),
+    (["Marché des Enfants-Rouges", "Marché des Enfants Rouges"], ["market1", "market2", "market3"]),
+    (["Shop windows in Paris", "Coffee cups"], ["promo1"]),
+]
 
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "SpotShareDemoSeed/1.0 (projet etudiant; photos de demonstration)"}
 
 
-def search(client: httpx.Client, query: str) -> list[dict]:
-    response = client.get(API, params={
-        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
-        "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 30,
-        "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1080,
-    })
+def _get(client: httpx.Client, params: dict) -> dict:
+    """Appel à l'API Commons, avec une pause (on reste poli) et des reprises sur 429."""
+    for attempt in range(5):
+        time.sleep(1 + attempt * 3)
+        response = client.get(API, params={"format": "json", **params})
+        if response.status_code != 429:
+            response.raise_for_status()
+            return response.json()
     response.raise_for_status()
-    pages = sorted(response.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+    return {}
+
+
+def photos_of(client: httpx.Client, category: str) -> list[dict]:
+    data = _get(client, {
+        "action": "query", "generator": "categorymembers", "gcmtitle": f"Category:{category}",
+        "gcmtype": "file", "gcmlimit": 50, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1080,
+    })
     good = []
-    for page in pages:
+    for page in data.get("query", {}).get("pages", {}).values():
         info = (page.get("imageinfo") or [{}])[0]
         if info.get("width", 0) >= 900 and info.get("thumburl", "").lower().endswith((".jpg", ".jpeg")):
             good.append({"title": page["title"], "info": info})
-    return good
+    return sorted(good, key=lambda g: g["title"])
 
 
 def main() -> None:
@@ -64,8 +73,12 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     credits = {}
     with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as client:
-        for query, names in QUERIES.items():
-            results = search(client, query) or search(client, FALLBACK.get(query, query))
+        for categories, names in CATEGORIES:
+            results = []
+            for category in categories:
+                results = photos_of(client, category)
+                if results:
+                    break
             for name, result in zip(names, results):
                 info = result["info"]
                 (out / f"{name}.jpg").write_bytes(client.get(info["thumburl"]).content)
