@@ -59,7 +59,7 @@ class _ExistingSpot extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = ref.watch(createPostProvider.select((s) => s.selectedSpotId));
-    final spot = id == null ? null : ref.watch(spotsByIdProvider)[id];
+    final spot = id == null ? null : ref.watch(spotsByIdProvider.select((m) => m[id]));
     final position = ref.watch(currentPositionProvider);
     final l10n = context.l10n;
     return ListView(
