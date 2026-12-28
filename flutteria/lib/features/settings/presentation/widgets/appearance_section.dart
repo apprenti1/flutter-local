@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -177,6 +178,39 @@ class PaletteGrid extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// « Verrouiller en portrait » (téléphone et tablette uniquement, actif par défaut).
+class OrientationLockTile extends ConsumerWidget {
+  const OrientationLockTile({super.key});
+
+  static bool get supported =>
+      !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final locked = ref.watch(preferencesProvider.select((p) => p.lockPortrait));
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        children: [
+          Icon(locked ? Icons.screen_lock_portrait_outlined : Icons.screen_rotation_outlined, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.settingsLockPortrait, style: const TextStyle(fontSize: 15)),
+                Text(l10n.settingsLockPortraitHint, style: TextStyle(fontSize: 12, color: context.colors.muted)),
+              ],
+            ),
+          ),
+          Switch(value: locked, onChanged: ref.read(preferencesProvider.notifier).setLockPortrait),
+        ],
+      ),
     );
   }
 }

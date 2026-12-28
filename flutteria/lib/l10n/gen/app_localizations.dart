@@ -920,7 +920,7 @@ abstract class AppLocalizations {
   /// No description provided for @feedRateStars.
   ///
   /// In fr, this message translates to:
-  /// **'{value} étoile(s)'**
+  /// **'{value, plural, =0{0 étoile} =1{1 étoile} other{{value} étoiles}}'**
   String feedRateStars(int value);
 
   /// No description provided for @feedYourRating.
@@ -1394,7 +1394,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapCount.
   ///
   /// In fr, this message translates to:
-  /// **'{spots} spot(s) · {posts} post(s)'**
+  /// **'{spots, plural, =0{0 spot} =1{1 spot} other{{spots} spots}} · {posts, plural, =0{0 post} =1{1 post} other{{posts} posts}}'**
   String mapCount(int spots, int posts);
 
   /// No description provided for @mapDesktopHint.
@@ -1622,7 +1622,7 @@ abstract class AppLocalizations {
   /// No description provided for @spotPostsCount.
   ///
   /// In fr, this message translates to:
-  /// **'{count} post(s)'**
+  /// **'{count, plural, =0{0 post} =1{1 post} other{{count} posts}}'**
   String spotPostsCount(int count);
 
   /// No description provided for @spotPostsOfSpot.
@@ -1730,13 +1730,13 @@ abstract class AppLocalizations {
   /// No description provided for @spotVideosCount.
   ///
   /// In fr, this message translates to:
-  /// **'{count} vidéo(s)'**
+  /// **'{count, plural, =0{0 vidéo} =1{1 vidéo} other{{count} vidéos}}'**
   String spotVideosCount(int count);
 
   /// No description provided for @suggestionDiffTitle.
   ///
   /// In fr, this message translates to:
-  /// **'{count} modification(s)'**
+  /// **'{count, plural, =0{0 modification} =1{1 modification} other{{count} modifications}}'**
   String suggestionDiffTitle(int count);
 
   /// No description provided for @suggestionEditTitle.
@@ -2006,7 +2006,7 @@ abstract class AppLocalizations {
   /// No description provided for @createAnnotateHint.
   ///
   /// In fr, this message translates to:
-  /// **'Dessinez sur la photo avec le doigt ou la souris'**
+  /// **'Dessinez sur la photo pour l’annoter'**
   String get createAnnotateHint;
 
   /// No description provided for @createVideoNoAnnot.
@@ -2108,7 +2108,7 @@ abstract class AppLocalizations {
   /// No description provided for @createResults.
   ///
   /// In fr, this message translates to:
-  /// **'{n} résultat(s)'**
+  /// **'{n, plural, =0{0 résultat} =1{1 résultat} other{{n} résultats}}'**
   String createResults(int n);
 
   /// No description provided for @createNoSpotFound.
@@ -2132,13 +2132,13 @@ abstract class AppLocalizations {
   /// No description provided for @createPostsCount.
   ///
   /// In fr, this message translates to:
-  /// **'{n} post(s)'**
+  /// **'{n, plural, =0{0 post} =1{1 post} other{{n} posts}}'**
   String createPostsCount(int n);
 
   /// No description provided for @createChooseExisting.
   ///
   /// In fr, this message translates to:
-  /// **'Choisir un spot existant'**
+  /// **'Spot existant'**
   String get createChooseExisting;
 
   /// No description provided for @createSpotName.
@@ -2186,7 +2186,7 @@ abstract class AppLocalizations {
   /// No description provided for @createTagsPlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'ex. rooftop'**
+  /// **'ex. #rooftop'**
   String get createTagsPlaceholder;
 
   /// No description provided for @createTagsHint.
@@ -2426,7 +2426,7 @@ abstract class AppLocalizations {
   /// No description provided for @createMediaSummary.
   ///
   /// In fr, this message translates to:
-  /// **'{p} photo(s) · {v} vidéo(s)'**
+  /// **'{p, plural, =0{0 photo} =1{1 photo} other{{p} photos}} · {v, plural, =0{0 vidéo} =1{1 vidéo} other{{v} vidéos}}'**
   String createMediaSummary(int p, int v);
 
   /// No description provided for @createReady.
@@ -3113,6 +3113,18 @@ abstract class AppLocalizations {
   /// **'Simuler le mode hors ligne'**
   String get settingsOffline;
 
+  /// No description provided for @settingsLockPortrait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verrouiller en portrait'**
+  String get settingsLockPortrait;
+
+  /// No description provided for @settingsLockPortraitHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'app reste à la verticale même si le téléphone pivote.'**
+  String get settingsLockPortraitHint;
+
   /// No description provided for @settingsOfflineHint.
   ///
   /// In fr, this message translates to:
@@ -3266,7 +3278,7 @@ abstract class AppLocalizations {
   /// No description provided for @messagesUnreadCount.
   ///
   /// In fr, this message translates to:
-  /// **'{n} non lu(s)'**
+  /// **'{n, plural, =0{0 non lu} =1{1 non lu} other{{n} non lus}}'**
   String messagesUnreadCount(int n);
 
   /// No description provided for @messagesNew.
@@ -5174,7 +5186,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminPostsSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'{n} posts · {h} masqué(s)'**
+  /// **'{n} posts · {h, plural, =0{0 masqué} =1{1 masqué} other{{h} masqués}}'**
   String adminPostsSubtitle(int n, int h);
 
   /// No description provided for @adminPostsSearch.
@@ -5288,7 +5300,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminUsersSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'{n} comptes · {s} suspendu(s)'**
+  /// **'{n} comptes · {s, plural, =0{0 suspendu} =1{1 suspendu} other{{s} suspendus}}'**
   String adminUsersSubtitle(int n, int s);
 
   /// No description provided for @adminUsersSearch.
@@ -5450,7 +5462,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminUserSugStats.
   ///
   /// In fr, this message translates to:
-  /// **'{p} en attente · {a} approuvée(s) · {rj} refusée(s)'**
+  /// **'{p} en attente · {a, plural, =0{0 approuvée} =1{1 approuvée} other{{a} approuvées}} · {rj, plural, =0{0 refusée} =1{1 refusée} other{{rj} refusées}}'**
   String adminUserSugStats(int p, int a, int rj);
 
   /// No description provided for @adminUserReportsList.
@@ -5570,7 +5582,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminAuditExported.
   ///
   /// In fr, this message translates to:
-  /// **'{n} entrée(s) copiée(s) au format CSV dans le presse-papiers'**
+  /// **'{n, plural, =0{0 entrée copiée au format CSV dans le presse-papiers} =1{1 entrée copiée au format CSV dans le presse-papiers} other{{n} entrées copiées au format CSV dans le presse-papiers}}'**
   String adminAuditExported(int n);
 
   /// No description provided for @adminAuditNew.
@@ -5744,7 +5756,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminMetaPosts.
   ///
   /// In fr, this message translates to:
-  /// **'{n} post(s) déplacé(s)'**
+  /// **'{n, plural, =0{0 post déplacé} =1{1 post déplacé} other{{n} posts déplacés}}'**
   String adminMetaPosts(int n);
 
   /// No description provided for @adminMetaThreshold.
@@ -5756,7 +5768,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminMetaCount.
   ///
   /// In fr, this message translates to:
-  /// **'{n} signalement(s)'**
+  /// **'{n, plural, =0{0 signalement} =1{1 signalement} other{{n} signalements}}'**
   String adminMetaCount(int n);
 
   /// No description provided for @adminSetTitle.
@@ -5840,7 +5852,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSetImpactHide.
   ///
   /// In fr, this message translates to:
-  /// **'{n} post(s) visible(s) atteignent déjà ce seuil de signaleurs'**
+  /// **'{n, plural, =0{Aucun post visible n\'atteint ce seuil de signaleurs} =1{1 post visible atteint déjà ce seuil de signaleurs} other{{n} posts visibles atteignent déjà ce seuil de signaleurs}}'**
   String adminSetImpactHide(int n);
 
   /// No description provided for @adminSetImpactNoneHide.
@@ -5858,7 +5870,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSetImpactPending.
   ///
   /// In fr, this message translates to:
-  /// **'{n} proposition(s) en attente à traiter'**
+  /// **'{n, plural, =0{0 proposition en attente à traiter} =1{1 proposition en attente à traiter} other{{n} propositions en attente à traiter}}'**
   String adminSetImpactPending(int n);
 
   /// No description provided for @adminSetDefaultsApplied.

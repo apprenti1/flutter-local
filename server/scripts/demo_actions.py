@@ -47,7 +47,7 @@ def main() -> None:
     text = " ".join(rest)
 
     if action == "like":
-        r = api.post(f"/posts/{target}/like")
+        r = api.put(f"/posts/{target}/like")
     elif action == "comment":
         r = api.post(f"/posts/{target}/comments", json={"text": text or "Trop beau !"})
     elif action == "follow":

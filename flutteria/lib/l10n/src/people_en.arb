@@ -103,6 +103,8 @@
   "settingsAdminHint": "Opens the moderation back office.",
   "settingsOfflineSection": "Offline",
   "settingsOffline": "Simulate offline mode",
+  "settingsLockPortrait": "Lock portrait mode",
+  "settingsLockPortraitHint": "The app stays upright even when the phone rotates.",
   "settingsOfflineHint": "Posts and messages wait for the network to come back.",
   "settingsOfflineOn": "Offline mode on",
   "settingsOfflineOff": "Back online",

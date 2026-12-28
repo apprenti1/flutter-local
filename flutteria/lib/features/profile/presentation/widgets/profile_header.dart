@@ -206,7 +206,7 @@ class _Stat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final number = Text(value, style: TextStyle(fontSize: inline ? 16 : 17, fontWeight: FontWeight.w700));
-    final text = Text(label, style: TextStyle(fontSize: inline ? 16 : 12.5), maxLines: 1, overflow: TextOverflow.ellipsis);
+    final text = Text(label, style: TextStyle(fontSize: inline ? 16 : 11.5), maxLines: 1, overflow: TextOverflow.ellipsis);
     final child = inline
         ? Row(mainAxisSize: MainAxisSize.min, children: [number, const SizedBox(width: 5), text])
         // Sur mobile, le libellé rétrécit au lieu d'être coupé (« spots créés »).

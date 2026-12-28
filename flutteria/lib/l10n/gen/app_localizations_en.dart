@@ -483,7 +483,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String feedRateStars(int value) {
-    return '$value star(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      value,
+      locale: localeName,
+      other: '$value stars',
+      one: '1 star',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -750,7 +756,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String mapCount(int spots, int posts) {
-    return '$spots spot(s) · $posts post(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      spots,
+      locale: localeName,
+      other: '$spots spots',
+      one: '1 spot',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      posts,
+      locale: localeName,
+      other: '$posts posts',
+      one: '1 post',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -887,7 +905,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String spotPostsCount(int count) {
-    return '$count post(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -946,12 +970,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String spotVideosCount(int count) {
-    return '$count video(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count videos',
+      one: '1 video',
+    );
+    return '$_temp0';
   }
 
   @override
   String suggestionDiffTitle(int count) {
-    return '$count change(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes',
+      one: '1 change',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1104,8 +1140,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createErrorPick => 'Can\'t open the camera or the gallery.';
 
   @override
-  String get createAnnotateHint =>
-      'Draw on the photo with your finger or mouse';
+  String get createAnnotateHint => 'Draw on the photo to annotate it';
 
   @override
   String get createVideoNoAnnot => 'Videos can\'t be annotated: preview only.';
@@ -1158,7 +1193,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String createResults(int n) {
-    return '$n result(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n results',
+      one: '1 result',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1172,11 +1213,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String createPostsCount(int n) {
-    return '$n post(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posts',
+      one: '1 post',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get createChooseExisting => 'Pick an existing spot';
+  String get createChooseExisting => 'Existing spot';
 
   @override
   String get createSpotName => 'Spot name';
@@ -1200,7 +1247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createDescPlaceholder => 'What makes this place special?';
 
   @override
-  String get createTagsPlaceholder => 'e.g. rooftop';
+  String get createTagsPlaceholder => 'e.g. #rooftop';
 
   @override
   String get createTagsHint => 'Enter, space or comma to add · 10 max';
@@ -1329,7 +1376,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String createMediaSummary(int p, int v) {
-    return '$p photo(s) · $v video(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      p,
+      locale: localeName,
+      other: '$p photos',
+      one: '1 photo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      v,
+      locale: localeName,
+      other: '$v videos',
+      one: '1 video',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -1739,6 +1798,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsOffline => 'Simulate offline mode';
+
+  @override
+  String get settingsLockPortrait => 'Lock portrait mode';
+
+  @override
+  String get settingsLockPortraitHint =>
+      'The app stays upright even when the phone rotates.';
 
   @override
   String get settingsOfflineHint =>
@@ -3402,7 +3468,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String adminMetaPosts(int n) {
-    return '$n post(s) moved';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posts moved',
+      one: '1 post moved',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3412,7 +3484,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String adminMetaCount(int n) {
-    return '$n report(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n reports',
+      one: '1 report',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3460,7 +3538,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String adminSetImpactHide(int n) {
-    return '$n visible post(s) already reach this reporter threshold';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n visible posts already reach this reporter threshold',
+      one: '1 visible post already reaches this reporter threshold',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3473,7 +3557,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String adminSetImpactPending(int n) {
-    return '$n pending suggestion(s) to handle';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pending suggestions to handle',
+      one: '1 pending suggestion to handle',
+    );
+    return '$_temp0';
   }
 
   @override

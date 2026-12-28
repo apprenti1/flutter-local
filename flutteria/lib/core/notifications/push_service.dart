@@ -78,19 +78,37 @@ class PushService {
     if (!supported) return false;
     final settings = await _messaging.requestPermission();
     if (settings.authorizationStatus == AuthorizationStatus.denied) return false;
-    try {
-      // Jeton d'enregistrement FCM (encore le mode par défaut ; le mode
-      // « installation ID » de firebase_messaging 17 est optionnel).
-      // ignore: deprecated_member_use
-      final token = await _messaging.getToken();
-      if (token != null) await _send(token);
-    } catch (error) {
-      // iOS : le jeton APNs peut arriver plus tard ; onTokenRefresh prendra le relais.
-      debugPrint('push : jeton indisponible ($error)');
-    }
+    unawaited(_fetchToken());
     // ignore: deprecated_member_use
     _tokenRefresh ??= _messaging.onTokenRefresh.listen((token) => unawaited(_send(token)));
     return true;
+  }
+
+  /// Attentes entre deux essais pour obtenir le jeton FCM.
+  static const _retryDelays = [Duration.zero, Duration(seconds: 5), Duration(seconds: 15),
+      Duration(seconds: 45), Duration(minutes: 2), Duration(minutes: 5)];
+
+  /// Jeton d'enregistrement FCM, avec plusieurs essais.
+  ///
+  /// Sur certains téléphones (Xiaomi/HyperOS surtout), Google Play Services
+  /// répond d'abord SERVICE_NOT_AVAILABLE, et firebase-messaging 26 ne
+  /// réessaie jamais tout seul (« FCM Registration failed! »). On réessaie donc ici.
+  Future<void> _fetchToken() async {
+    for (final delay in _retryDelays) {
+      await Future<void>.delayed(delay);
+      if (_tokenRefresh == null && delay != Duration.zero) return; // push coupés entre-temps
+      try {
+        // ignore: deprecated_member_use
+        final token = await _messaging.getToken();
+        if (token != null) {
+          await _send(token);
+          return;
+        }
+      } catch (error) {
+        // iOS : le jeton APNs peut arriver plus tard ; onTokenRefresh prendra le relais.
+        debugPrint('push : jeton indisponible, nouvel essai plus tard ($error)');
+      }
+    }
   }
 
   Future<void> _send(String token) async {

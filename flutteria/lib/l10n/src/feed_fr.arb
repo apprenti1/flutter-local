@@ -43,7 +43,7 @@
       }
     }
   },
-  "feedRateStars": "{value} étoile(s)",
+  "feedRateStars": "{value, plural, =0{0 étoile} =1{1 étoile} other{{value} étoiles}}",
   "@feedRateStars": {
     "placeholders": {
       "value": {

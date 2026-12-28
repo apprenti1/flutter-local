@@ -84,7 +84,7 @@ void main() {
     expect(find.text('Rue Dénoyez'), findsWidgets);
     expect(find.textContaining('75020 Paris'), findsOneWidget);
     expect(find.text('#graffiti'), findsOneWidget);
-    expect(find.text('2 post(s) · 1 vidéo(s)'), findsOneWidget);
+    expect(find.text('· 2 posts · 1 vidéo'), findsOneWidget);
     expect(find.byType(RatingHistogram), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Tous les posts (2)'), 300);
     expect(find.text('Publier ici'), findsOneWidget);
