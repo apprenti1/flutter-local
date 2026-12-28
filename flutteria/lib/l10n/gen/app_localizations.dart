@@ -2006,7 +2006,7 @@ abstract class AppLocalizations {
   /// No description provided for @createAnnotateHint.
   ///
   /// In fr, this message translates to:
-  /// **'Dessinez sur la photo avec le doigt ou la souris'**
+  /// **'Dessinez sur la photo pour l’annoter'**
   String get createAnnotateHint;
 
   /// No description provided for @createVideoNoAnnot.
@@ -2138,7 +2138,7 @@ abstract class AppLocalizations {
   /// No description provided for @createChooseExisting.
   ///
   /// In fr, this message translates to:
-  /// **'Choisir un spot existant'**
+  /// **'Spot existant'**
   String get createChooseExisting;
 
   /// No description provided for @createSpotName.
@@ -2186,7 +2186,7 @@ abstract class AppLocalizations {
   /// No description provided for @createTagsPlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'ex. rooftop'**
+  /// **'ex. #rooftop'**
   String get createTagsPlaceholder;
 
   /// No description provided for @createTagsHint.

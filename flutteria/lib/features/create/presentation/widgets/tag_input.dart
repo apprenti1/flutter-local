@@ -67,7 +67,8 @@ class _TagInputState extends ConsumerState<TagInput> {
           enabled: tags.length < maxTags,
           autocorrect: false,
           textInputAction: TextInputAction.done,
-          decoration: InputDecoration(hintText: l10n.createTagsPlaceholder, prefixText: '#'),
+          // Pas de préfixe « # » : il décalait le texte par rapport aux autres champs.
+          decoration: InputDecoration(hintText: l10n.createTagsPlaceholder),
         ),
         const SizedBox(height: 4),
         Text(l10n.createTagsHint, style: TextStyle(fontSize: 12, color: colors.muted)),

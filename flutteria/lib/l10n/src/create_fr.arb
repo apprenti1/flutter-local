@@ -85,7 +85,7 @@
     }
   },
   "createErrorPick": "Impossible d'ouvrir la caméra ou la galerie.",
-  "createAnnotateHint": "Dessinez sur la photo avec le doigt ou la souris",
+  "createAnnotateHint": "Dessinez sur la photo pour l’annoter",
   "createVideoNoAnnot": "Les vidéos ne s'annotent pas : aperçu seulement.",
   "createBrushColor": "Couleur du pinceau",
   "createBrushSize": "Taille",
@@ -121,7 +121,7 @@
       }
     }
   },
-  "createChooseExisting": "Choisir un spot existant",
+  "createChooseExisting": "Spot existant",
   "createSpotName": "Nom du spot",
   "createTitlePlaceholder": "Nom du lieu",
   "createFieldCategory": "Catégorie",
@@ -129,7 +129,7 @@
   "createFieldTags": "Tags",
   "createFieldDescription": "Description",
   "createDescPlaceholder": "Qu'est-ce qui rend ce lieu spécial ?",
-  "createTagsPlaceholder": "ex. rooftop",
+  "createTagsPlaceholder": "ex. #rooftop",
   "createTagsHint": "Entrée, espace ou virgule pour ajouter · 10 max",
   "createRemoveTag": "Retirer le tag {tag}",
   "@createRemoveTag": {

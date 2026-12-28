@@ -1151,8 +1151,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createErrorPick => 'Impossible d\'ouvrir la caméra ou la galerie.';
 
   @override
-  String get createAnnotateHint =>
-      'Dessinez sur la photo avec le doigt ou la souris';
+  String get createAnnotateHint => 'Dessinez sur la photo pour l’annoter';
 
   @override
   String get createVideoNoAnnot =>
@@ -1238,7 +1237,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get createChooseExisting => 'Choisir un spot existant';
+  String get createChooseExisting => 'Spot existant';
 
   @override
   String get createSpotName => 'Nom du spot';
@@ -1262,7 +1261,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createDescPlaceholder => 'Qu\'est-ce qui rend ce lieu spécial ?';
 
   @override
-  String get createTagsPlaceholder => 'ex. rooftop';
+  String get createTagsPlaceholder => 'ex. #rooftop';
 
   @override
   String get createTagsHint =>

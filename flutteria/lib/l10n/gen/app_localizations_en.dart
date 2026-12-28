@@ -1140,8 +1140,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createErrorPick => 'Can\'t open the camera or the gallery.';
 
   @override
-  String get createAnnotateHint =>
-      'Draw on the photo with your finger or mouse';
+  String get createAnnotateHint => 'Draw on the photo to annotate it';
 
   @override
   String get createVideoNoAnnot => 'Videos can\'t be annotated: preview only.';
@@ -1224,7 +1223,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get createChooseExisting => 'Pick an existing spot';
+  String get createChooseExisting => 'Existing spot';
 
   @override
   String get createSpotName => 'Spot name';
@@ -1248,7 +1247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createDescPlaceholder => 'What makes this place special?';
 
   @override
-  String get createTagsPlaceholder => 'e.g. rooftop';
+  String get createTagsPlaceholder => 'e.g. #rooftop';
 
   @override
   String get createTagsHint => 'Enter, space or comma to add · 10 max';
