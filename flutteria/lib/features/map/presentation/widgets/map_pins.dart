@@ -78,7 +78,7 @@ class SpotPin extends StatelessWidget {
               color: border,
               boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 2))],
             ),
-            child: ClipOval(child: NetworkMedia(url: spot.coverUrl, fallbackIcon: categoryIcon(spot.category))),
+            child: ClipOval(child: NetworkMedia(url: spot.coverUrl, fallbackIcon: categoryIcon(spot.category), decodeSize: 44)),
           ),
           Positioned(right: 0, top: 26, child: _CategoryBadge(category: spot.category, color: border)),
         ],
@@ -154,7 +154,7 @@ class ClusterBubble extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(2),
             decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
-            child: ClipOval(child: NetworkMedia(url: coverUrl, fallbackIcon: Icons.place)),
+            child: ClipOval(child: NetworkMedia(url: coverUrl, fallbackIcon: Icons.place, decodeSize: 52)),
           ),
         ),
         Positioned(

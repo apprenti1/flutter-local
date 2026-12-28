@@ -26,7 +26,7 @@ void main() {
     });
 
     test('lastReadAt absent = tout est non lu', () {
-      final c = Conversation(id: 'c', participants: const ['me', 'lea']);
+      const c = Conversation(id: 'c', participants: ['me', 'lea']);
       expect(unreadMessageCount(c, m1Messages, 'me'), 3);
     });
   });
@@ -70,7 +70,7 @@ void main() {
     test('titre : nom du groupe, sinon l\'autre personne', () {
       expect(conversationTitle(m3, users, 'me'), 'Brunch du dimanche 🥐');
       expect(conversationTitle(m1, users, 'me'), 'Léa Martin');
-      final unnamed = Conversation(id: 'g', participants: const ['me', 'sarah', 'tom'], isGroup: true);
+      const unnamed = Conversation(id: 'g', participants: ['me', 'sarah', 'tom'], isGroup: true);
       expect(conversationTitle(unnamed, users, 'me'), 'Sarah, Tom');
     });
 
@@ -91,7 +91,7 @@ void main() {
         lastMessage: LastMessage(preview: 'Post partagé', from: 'lea', createdAt: utc('2026-12-10T10:00:00Z')),
       );
       expect(conversationPreview(l10n, shared, users, 'me'), 'a partagé un post');
-      final empty = Conversation(id: 'e', participants: const ['me', 'lea']);
+      const empty = Conversation(id: 'e', participants: ['me', 'lea']);
       expect(conversationPreview(l10n, empty, users, 'me'), 'Démarrez la conversation');
     });
 

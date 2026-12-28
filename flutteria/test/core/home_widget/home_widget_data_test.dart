@@ -34,7 +34,7 @@ void main() {
     });
 
     test('aller-retour par le stockage natif', () {
-      final data = const HomeWidgetData(
+      const data = HomeWidgetData(
         unreadMessages: 4,
         unreadNotifications: 7,
         lastText: 'Bonjour',

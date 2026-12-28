@@ -100,7 +100,7 @@ Future<Uint8List> drawPosterPlaceholder() async {
   const w = 540.0, h = 675.0;
   final recorder = ui.PictureRecorder();
   final canvas = ui.Canvas(recorder);
-  final rect = const ui.Rect.fromLTWH(0, 0, w, h);
+  const rect = ui.Rect.fromLTWH(0, 0, w, h);
   canvas.drawRect(
     rect,
     ui.Paint()

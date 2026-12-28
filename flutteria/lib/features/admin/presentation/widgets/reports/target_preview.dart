@@ -287,7 +287,7 @@ class _SpotPreview extends ConsumerWidget {
                   Text(spot.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                   ToneChip(label: categoryLabel(l10n, spot.category), icon: categoryIcon(spot.category)),
                   Text(spot.address, style: TextStyle(color: colors.muted, fontSize: 14)),
-                  Text('★ ${spot.ratingAverage.toStringAsFixed(1)} · ${l10n.adminPostsCount(spot.postCount)}', style: const TextStyle(fontSize: 14)),
+                  Text('★ ${adminRating(context, spot.ratingAverage)} · ${l10n.adminPostsCount(spot.postCount)}', style: const TextStyle(fontSize: 14)),
                   Text(l10n.adminEditCreatedBy(creator.displayName, adminDate(context, spot.createdAt)), style: TextStyle(fontSize: 12, color: colors.muted)),
                 ],
               ),

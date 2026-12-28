@@ -141,12 +141,11 @@ class _Summary extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(createPostProvider);
-    final spots = ref.watch(spotsByIdProvider);
     final notifier = ref.read(createPostProvider.notifier);
     final l10n = context.l10n;
     final colors = context.colors;
     final isNew = state.spotMode == SpotMode.newSpot;
-    final spotTitle = isNew ? state.newSpot.title.trim() : (spots[state.selectedSpotId]?.title ?? '');
+    final spotTitle = isNew ? state.newSpot.title.trim() : (ref.watch(spotsByIdProvider.select((m) => m[state.selectedSpotId]?.title)) ?? '');
     final photos = state.media.where((m) => !m.isVideo).length;
     return Container(
       decoration: BoxDecoration(

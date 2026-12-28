@@ -21,7 +21,7 @@ class MapPreview extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = ref.watch(mapStateProvider.select((s) => s.selectedSpotId));
-    final spot = id == null ? null : ref.watch(spotsByIdProvider)[id];
+    final spot = id == null ? null : ref.watch(spotsByIdProvider.select((m) => m[id]));
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 220),
       transitionBuilder: (child, animation) => FadeTransition(

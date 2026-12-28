@@ -18,7 +18,7 @@ class AppAvatar extends StatelessWidget {
     Widget avatar = ClipOval(
       child: SizedBox.square(
         dimension: size,
-        child: NetworkMedia(url: url, fallbackIcon: Icons.person),
+        child: NetworkMedia(url: url, fallbackIcon: Icons.person, decodeSize: size),
       ),
     );
     if (ring) {

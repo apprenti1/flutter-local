@@ -156,7 +156,7 @@ class _SpotCard extends ConsumerWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: SizedBox.square(dimension: 56, child: NetworkMedia(url: spot.coverUrl, fallbackIcon: categoryIcon(spot.category))),
+              child: SizedBox.square(dimension: 56, child: NetworkMedia(url: spot.coverUrl, fallbackIcon: categoryIcon(spot.category), decodeSize: 56)),
             ),
             const SizedBox(width: 12),
             Expanded(

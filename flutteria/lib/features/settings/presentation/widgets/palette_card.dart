@@ -128,7 +128,7 @@ class PalettePreview extends ConsumerWidget {
           SizedBox(
             height: 56,
             width: double.infinity,
-            child: ColoredBox(color: colors.surface2, child: NetworkMedia(url: post?.thumbnailUrl)),
+            child: ColoredBox(color: colors.surface2, child: NetworkMedia(url: post?.thumbnailUrl, decodeSize: 160)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(6, 4, 6, 0),
@@ -179,7 +179,7 @@ class _PreviewHeader extends StatelessWidget {
             padding: const EdgeInsets.all(1.5),
             decoration: BoxDecoration(shape: BoxShape.circle, gradient: colors.ringGradient),
             child: ClipOval(
-              child: SizedBox.square(dimension: 20, child: NetworkMedia(url: post?.authorAvatarUrl, fallbackIcon: Icons.person)),
+              child: SizedBox.square(dimension: 20, child: NetworkMedia(url: post?.authorAvatarUrl, fallbackIcon: Icons.person, decodeSize: 20)),
             ),
           ),
           const SizedBox(width: 6),

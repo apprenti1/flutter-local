@@ -16,7 +16,7 @@ void main() {
     _spot('near', 48.8675, 2.3637, Category.cafe), // ≈ 13 m
     _spot('mid', 48.8722, 2.3770, Category.streetArt), // ≈ 1,1 km
     _spot('far', 48.8443, 2.3740, Category.park), // ≈ 2,7 km
-    Spot(id: 'old', title: 'old', category: Category.cafe, location: me, authorId: 'me', status: SpotStatus.merged),
+    const Spot(id: 'old', title: 'old', category: Category.cafe, location: me, authorId: 'me', status: SpotStatus.merged),
   ];
   late ProviderContainer c;
 

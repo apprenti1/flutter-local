@@ -345,7 +345,7 @@ class _TopRow extends StatelessWidget {
             SizedBox(
               width: 84,
               child: Text(
-                byRating ? '★ ${value.toStringAsFixed(1)}' : l10n.adminPostsCount(value.round()),
+                byRating ? '★ ${adminRating(context, value)}' : l10n.adminPostsCount(value.round()),
                 textAlign: TextAlign.right,
                 style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),

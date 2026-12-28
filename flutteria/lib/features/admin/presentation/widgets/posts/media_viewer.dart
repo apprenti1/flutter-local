@@ -169,7 +169,7 @@ class _Thumb extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            NetworkMedia(url: media.thumbnailUrl),
+            NetworkMedia(url: media.thumbnailUrl, decodeSize: 56),
             if (media.isVideo) const Center(child: Icon(Icons.play_arrow, color: Colors.white, shadows: [Shadow(blurRadius: 4)])),
           ],
         ),
@@ -196,7 +196,7 @@ class PostThumb extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Opacity(opacity: post.hidden ? 0.5 : 1, child: NetworkMedia(url: post.thumbnailUrl)),
+          Opacity(opacity: post.hidden ? 0.5 : 1, child: NetworkMedia(url: post.thumbnailUrl, decodeSize: 200)),
           if (post.hasVideo)
             Positioned(
               left: 2,
